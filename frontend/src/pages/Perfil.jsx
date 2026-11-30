@@ -108,7 +108,6 @@ export default function Perfil() {
               <Mail size={16} />
               <span>E-mail de acesso</span>
               <b className="valor-oculto">
-                {mostrarEmail ? usuario.email : mascarar(usuario.email)}
                 <button
                   type="button"
                   className="olho"
@@ -118,6 +117,7 @@ export default function Perfil() {
                 >
                   {mostrarEmail ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
+                {mostrarEmail ? usuario.email : mascarar(usuario.email)}
               </b>
             </li>
             <li>

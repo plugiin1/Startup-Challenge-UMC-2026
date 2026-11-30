@@ -224,7 +224,7 @@ export default function Caixa() {
                 <span className="chip ok" style={{ marginLeft: 'auto' }}><span className="chip-dot" /> aberto</span>
               </div>
               <p className="muted" style={{ fontSize: 13, marginBottom: 14 }}>
-                Caixa #{caixa.id} aberto às {new Date(caixa.aberto_em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.
+                Caixa #{caixa.id}
               </p>
               <form className="stack" onSubmit={fechar}>
                 <label className="field">
