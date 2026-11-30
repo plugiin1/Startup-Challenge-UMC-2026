@@ -33,7 +33,7 @@ O sistema **não compartilha** dados com terceiros para marketing. Não há inte
 
 **Necessidade — a minimização é real.** O telefone não é pedido na abertura da comanda: o sistema só pergunta quando já existe outra comanda aberta com o mesmo nome. Não há campo de CPF, endereço, e-mail do cliente nem data de nascimento.
 
-**Transparência.** A tela de comandas mostra, em texto fixo, para que servem o nome e o telefone e por quanto tempo ficam guardados.
+**Transparência.** A janela de abertura da comanda avisa, no momento em que o dado é digitado, que o nome é apagado 90 dias depois do fechamento. Quando o telefone é pedido, a tela explica por que ele está sendo solicitado.
 
 **Segurança.** Senhas com bcrypt, sessão por JWT assinado, acesso por perfil, banco acessível só pela API, tráfego em HTTPS e CORS restrito às origens do restaurante.
 

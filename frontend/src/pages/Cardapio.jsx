@@ -268,18 +268,18 @@ export default function Cardapio() {
     return (
       <motion.article
         layout
-        className={`prod-card ${p.ativo ? 'on' : ''} ${p.essencial ? 'fixo' : ''} ${bloqueado ? 'blocked' : ''}`}
+        className={`item-card ${p.ativo ? 'on' : ''} ${p.essencial ? 'fixo' : ''} ${bloqueado ? 'blocked' : ''}`}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
       >
-        <div className="prod-top">
+        <div className="item-top">
           <div>
             <h4>{p.nome}</h4>
-            <div className="prod-meta">
+            <div className="item-meta">
               <span className="chip neutral"><span className="chip-dot" />{p.baixa_ao_ativar ? 'buffet' : p.tipo === 'KG' ? 'por kg' : 'unidade'}</span>
-              {!p.baixa_ao_ativar && <span className="prod-preco mono">{brl(p.preco)}{p.tipo === 'KG' ? '/kg' : ''}</span>}
-              <span className="muted prod-cat">{p.categoria?.nome || 'sem categoria'}</span>
+              {!p.baixa_ao_ativar && <span className="item-preco mono">{brl(p.preco)}{p.tipo === 'KG' ? '/kg' : ''}</span>}
+              <span className="muted item-cat">{p.categoria?.nome || 'sem categoria'}</span>
             </div>
           </div>
           <span className={`chip ${p.essencial ? 'info' : p.ativo ? 'ok' : 'neutral'}`}>
@@ -288,7 +288,7 @@ export default function Cardapio() {
         </div>
 
         {p.baixa_ao_ativar && linhas.length > 0 && (
-          <ul className="prod-ficha">
+          <ul className="item-ficha">
             {linhas.map((l) => {
               const i = insumoNome[l.insumo_id]
               const falta = i && Number(i.qtd_atual) < Number(l.qtd_usada)
@@ -303,16 +303,16 @@ export default function Cardapio() {
         )}
 
         {bloqueado && (
-          <p className="prod-aviso">
+          <p className="item-aviso">
             <AlertTriangle size={14} />
             Falta {faltando.map((l) => insumoNome[l.insumo_id]?.nome).join(', ')} no estoque.
           </p>
         )}
 
-        <div className="prod-acoes">
+        <div className="item-acoes">
           {p.essencial ? (
             <>
-              <span className="prod-fixo">Sempre no cardápio. Dá para mudar o preço na promoção.</span>
+              <span className="item-fixo">Sempre no cardápio. Dá para mudar o preço na promoção.</span>
               <button className="btn btn-sm btn-ghost" onClick={() => abrirEdicao(p)}><Pencil size={14} /> Editar</button>
             </>
           ) : (
@@ -369,7 +369,7 @@ export default function Cardapio() {
             <h3>Buffet</h3>
             <span className="muted">baixa o estoque ao ativar</span>
           </div>
-          <div className="prod-grid">
+          <div className="item-grid">
             {doBuffet.map((p) => <Card key={p.id} p={p} />)}
           </div>
         </section>
@@ -381,7 +381,7 @@ export default function Cardapio() {
             <h3>Para venda</h3>
             <span className="muted">bebidas e porções lançadas na comanda</span>
           </div>
-          <div className="prod-grid">
+          <div className="item-grid">
             {paraVenda.map((p) => <Card key={p.id} p={p} />)}
           </div>
         </section>
@@ -420,7 +420,7 @@ export default function Cardapio() {
             </div>
 
             {confirmando.previa && !confirmando.previa.pode_ativar && (
-              <p className="prod-aviso">
+              <p className="item-aviso">
                 <AlertTriangle size={14} />
                 Não dá pra ativar: falta estoque dos itens em vermelho. Dê entrada no estoque antes.
               </p>

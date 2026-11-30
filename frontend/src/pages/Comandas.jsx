@@ -241,6 +241,7 @@ export default function Comandas() {
   const [pagando, setPagando] = useState(false)
   const [fechando, setFechando] = useState(false)
   const [confirmCancel, setConfirmCancel] = useState(false)
+  const [criando, setCriando] = useState(false)
   const [cancelando, setCancelando] = useState(false)
 
   const carregar = async () => {
@@ -270,6 +271,14 @@ export default function Comandas() {
     })
   }, [produtos, busca, destaques, marmitexProd])
 
+  const abrirNovaComanda = () => {
+    setNome('')
+    setTel('')
+    setPedirTel(false)
+    setErro('')
+    setCriando(true)
+  }
+
   const abrirComandaNova = async (e) => {
     e.preventDefault()
     setErro('')
@@ -282,6 +291,7 @@ export default function Comandas() {
       setNome('')
       setTel('')
       setPedirTel(false)
+      setCriando(false)
       await carregar()
       setAtiva(nova)
     } catch (err) {
@@ -384,31 +394,26 @@ export default function Comandas() {
       </div>
 
       <div className="pos-tables">
+        <button className="comanda-nova" onClick={abrirNovaComanda}>
+          <span className="cn-mais"><Plus size={26} /></span>
+          <span className="cn-texto">
+            <b>Nova comanda</b>
+            <small>Abrir no nome do cliente</small>
+          </span>
+        </button>
+
         {comandas.map((c) => (
           <button key={c.id} className={`table-chip ${ativa?.id === c.id ? 'on' : ''}`} onClick={() => selecionarMesa(c.id)}>
             <b>{c.cliente}</b>
-            <span>{c.telefone ? `${brl(c.total)} (${c.telefone})` : brl(c.total)}</span>
+            <span className="tc-total">{brl(c.total)}</span>
+            {c.telefone && <span className="tc-tel">{c.telefone}</span>}
           </button>
         ))}
-        <form className="table-new" onSubmit={abrirComandaNova}>
-          <input
-            placeholder="Nome e sobrenome"
-            value={nome}
-            onChange={(e) => { setNome(e.target.value); if (pedirTel) { setPedirTel(false); setTel('') } }}
-            required
-            minLength={2}
-          />
-          {pedirTel && (
-            <input placeholder="Telefone" value={tel} onChange={(e) => setTel(e.target.value)} autoFocus />
-          )}
-          <button className="btn btn-primary btn-sm"><Plus size={16} /> Abrir</button>
-        </form>
-      </div>
 
-      <p className="aviso-dados">
-        O nome serve para chamar o cliente e identificar a comanda, e o telefone só é pedido quando
-        duas pessoas têm o mesmo nome. Os dois são apagados 90 dias depois do fechamento.
-      </p>
+        {comandas.length === 0 && (
+          <p className="pos-vazio">Nenhuma comanda aberta. Toque em <b>Nova comanda</b> para começar.</p>
+        )}
+      </div>
 
       {erro && <p className="form-msg-erro" style={{ marginBottom: 16 }}>{erro}</p>}
 
@@ -497,6 +502,52 @@ export default function Comandas() {
           )}
         </section>
       </div>
+
+      <Modal
+        open={criando}
+        onClose={() => setCriando(false)}
+        title="Nova comanda"
+        subtitle="No nome de quem vai comer."
+      >
+        <form className="stack" onSubmit={abrirComandaNova}>
+          <label className="field field-grande">
+            Nome do cliente
+            <input
+              placeholder="Ex: Maria Silva"
+              value={nome}
+              onChange={(e) => { setNome(e.target.value); if (pedirTel) { setPedirTel(false); setTel('') } }}
+              required
+              minLength={2}
+              autoFocus
+            />
+          </label>
+
+          {pedirTel && (
+            <label className="field field-grande">
+              Telefone
+              <input
+                placeholder="Ex: 11 99999-0000"
+                value={tel}
+                onChange={(e) => setTel(e.target.value)}
+                autoFocus
+              />
+              <small className="campo-dica">
+                Já existe outra comanda aberta com esse nome. O telefone serve só para não trocar os pratos.
+              </small>
+            </label>
+          )}
+
+          {erro && <p className="form-msg-erro">{erro}</p>}
+
+          <button className="btn btn-primary btn-block btn-xl" disabled={nome.trim().length < 2}>
+            <Plus size={20} /> Abrir comanda
+          </button>
+
+          <p className="campo-dica" style={{ textAlign: 'center' }}>
+            O nome é apagado 90 dias depois que a comanda fecha.
+          </p>
+        </form>
+      </Modal>
 
       <ItemModal produto={selecionado} marmitexPreco={marmitexProd ? Number(marmitexProd.preco) : null} enviando={addLoad} onClose={() => !addLoad && setSelecionado(null)} onConfirm={confirmarItem} />
 

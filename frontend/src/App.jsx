@@ -48,7 +48,9 @@ function TopNav() {
   return (
     <header className="topnav">
       <div className="topnav-inner">
-        <Logo size={32} />
+        <NavLink to="/relatorios" className="nav-logo" title="Ir para o Dashboard">
+          <Logo size={34} />
+        </NavLink>
 
         <div className="nav-user">
           <div className="menu-wrap">
