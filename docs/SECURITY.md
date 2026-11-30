@@ -86,4 +86,4 @@ Quem conduz isso é o responsável indicado pelo restaurante.
 
 ---
 
-Quais dados pessoais o sistema trata, por quanto tempo e como os direitos do titular são atendidos: **[PRIVACIDADE.md](PRIVACIDADE.md)**.
+Quais dados pessoais o sistema trata, por quanto tempo e como os direitos do titular são atendidos: **[PRIVACIDADE.md](https://github.com/plugiin1/Startup-Challenge-UMC-2026/blob/main/docs/PRIVACIDADE.md)**.
