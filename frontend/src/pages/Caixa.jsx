@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Wallet, Unlock, Lock, Banknote, CreditCard } from 'lucide-react'
+import { AlertTriangle, Wallet, Unlock, Lock, Banknote, CreditCard } from 'lucide-react'
 import { api } from '../services/api'
 import { brl, Esqueleto, fadeUp, Spinner } from '../lib/ui'
 
@@ -76,6 +76,9 @@ export default function Caixa() {
     }
   }
 
+  const abertoDesde = caixa
+    ? new Date(caixa.aberto_em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+    : '-'
   const esperadoGaveta = relatorio ? Number(relatorio.dinheiro_esperado) : Number(caixa?.valor_inicial || 0)
   const esperadoCartao = relatorio ? Number(relatorio.cartao_pix_sistema) : 0
   const difGaveta = contado === '' ? null : Number(contado) - esperadoGaveta
@@ -183,6 +186,34 @@ export default function Caixa() {
                     )
                   })}
                 </div>
+
+                <div className="resumo-turno">
+                  <div>
+                    <span>Comandas fechadas</span>
+                    <b>{relatorio.comandas_fechadas}</b>
+                  </div>
+                  <div>
+                    <span>Ticket médio</span>
+                    <b>{brl(relatorio.comandas_fechadas ? relatorio.total_vendido / relatorio.comandas_fechadas : 0)}</b>
+                  </div>
+                  <div>
+                    <span>Aberto desde</span>
+                    <b>{abertoDesde}</b>
+                  </div>
+                </div>
+
+                {relatorio.comandas_abertas > 0 ? (
+                  <p className="item-aviso" style={{ marginTop: 12 }}>
+                    <AlertTriangle size={15} />
+                    {relatorio.comandas_abertas === 1
+                      ? 'Ainda há 1 comanda aberta no salão. Feche antes de fechar o caixa.'
+                      : `Ainda há ${relatorio.comandas_abertas} comandas abertas no salão. Feche antes de fechar o caixa.`}
+                  </p>
+                ) : (
+                  <p className="muted" style={{ fontSize: 12.5, marginTop: 12 }}>
+                    Nenhuma comanda aberta no salão. Pode fechar o caixa quando quiser.
+                  </p>
+                )}
               </motion.section>
             )}
 

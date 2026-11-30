@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { AlertTriangle, KeyRound, Mail, ShieldCheck, Trash2, UserRound } from 'lucide-react'
+import { AlertTriangle, Eye, EyeOff, KeyRound, Mail, ShieldCheck, Trash2, UserRound } from 'lucide-react'
 import { api } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
 import { fadeUp, Modal, Spinner } from '../lib/ui'
+
+const mascarar = (email) => {
+  const [usuario, dominio] = String(email || '').split('@')
+  if (!dominio) return email
+  const visivel = usuario.slice(0, 2)
+  return `${visivel}${'•'.repeat(Math.max(3, usuario.length - 2))}@${dominio}`
+}
 
 const DESCRICAO = {
   GERENTE: 'Acesso total: cardápio, estoque, caixa, relatórios e equipe.',
@@ -22,6 +29,7 @@ export default function Perfil() {
   const [confirmando, setConfirmando] = useState(false)
   const [erroExcluir, setErroExcluir] = useState('')
   const [unicoGerente, setUnicoGerente] = useState(false)
+  const [mostrarEmail, setMostrarEmail] = useState(false)
 
   const inicial = usuario.nome?.trim()?.[0]?.toUpperCase() || 'U'
   const iguais = nova === repetida
@@ -99,7 +107,18 @@ export default function Perfil() {
             <li>
               <Mail size={16} />
               <span>E-mail de acesso</span>
-              <b>{usuario.email}</b>
+              <b className="valor-oculto">
+                {mostrarEmail ? usuario.email : mascarar(usuario.email)}
+                <button
+                  type="button"
+                  className="olho"
+                  onClick={() => setMostrarEmail((v) => !v)}
+                  title={mostrarEmail ? 'Esconder e-mail' : 'Mostrar e-mail'}
+                  aria-label={mostrarEmail ? 'Esconder e-mail' : 'Mostrar e-mail'}
+                >
+                  {mostrarEmail ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
+              </b>
             </li>
             <li>
               <ShieldCheck size={16} />
