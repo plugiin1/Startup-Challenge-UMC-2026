@@ -2480,3 +2480,40 @@ input:-webkit-autofill:focus {
 .table th:last-child {
   color: var(--faint);
 }
+
+.esqueleto,
+.esqueleto-grade {
+  display: grid;
+  gap: 10px;
+}
+.esqueleto-grade {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+.esqueleto span,
+.esqueleto-grade span {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    100deg,
+    var(--surface-2) 30%,
+    #faf4ea 50%,
+    var(--surface-2) 70%
+  );
+  background-size: 300% 100%;
+  animation: brilho 1.1s ease-in-out infinite;
+}
+@keyframes brilho {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto span,
+  .esqueleto-grade span {
+    animation: none;
+  }
+}

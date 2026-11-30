@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, Plus, Pencil, Power, Search, Trash2, UtensilsCrossed } from 'lucide-react'
 import { api } from '../services/api'
-import { brl, Modal, Spinner } from '../lib/ui'
+import { brl, EsqueletoGrade, Modal, Spinner } from '../lib/ui'
 
 const NOVO = { nome: '', preco: '', tipo: 'UNIDADE', categoria_id: '', ativo: true, baixa_ao_ativar: false, buffetItens: [] }
 
@@ -20,6 +20,7 @@ export default function Cardapio() {
   const [insumos, setInsumos] = useState([])
   const [fichas, setFichas] = useState({})
   const [erro, setErro] = useState('')
+  const [carregando, setCarregando] = useState(true)
   const [busca, setBusca] = useState('')
   const [filtro, setFiltro] = useState('TODOS')
 
@@ -55,7 +56,7 @@ export default function Cardapio() {
   }
 
   useEffect(() => {
-    carregar()
+    carregar().finally(() => setCarregando(false))
   }, [])
 
   const insumoNome = useMemo(() => Object.fromEntries(insumos.map((i) => [i.id, i])), [insumos])
@@ -359,7 +360,9 @@ export default function Cardapio() {
         {produtos.length} itens cadastrados · <b style={{ color: 'var(--green)' }}>{ativos} no ar agora</b>
       </p>
 
-      {doBuffet.length > 0 && (
+      {carregando && <EsqueletoGrade itens={6} altura={190} />}
+
+      {!carregando && doBuffet.length > 0 && (
         <section className="cardapio-sec">
           <div className="sec-head">
             <UtensilsCrossed size={16} />
@@ -372,7 +375,7 @@ export default function Cardapio() {
         </section>
       )}
 
-      {paraVenda.length > 0 && (
+      {!carregando && paraVenda.length > 0 && (
         <section className="cardapio-sec">
           <div className="sec-head">
             <h3>Para venda</h3>
@@ -384,7 +387,7 @@ export default function Cardapio() {
         </section>
       )}
 
-      {visiveis.length === 0 && (
+      {!carregando && visiveis.length === 0 && (
         <section className="glass glass-pad">
           <p className="muted" style={{ textAlign: 'center', padding: 20 }}>Nada encontrado com esse filtro.</p>
         </section>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Wallet, Unlock, Lock, Banknote, CreditCard } from 'lucide-react'
 import { api } from '../services/api'
-import { brl, fadeUp, Spinner } from '../lib/ui'
+import { brl, Esqueleto, fadeUp, Spinner } from '../lib/ui'
 
 const FORMA_LABEL = { DINHEIRO: 'Dinheiro', DEBITO: 'Débito', CREDITO: 'Crédito', PIX: 'Pix' }
 const FORMA_COR = { DINHEIRO: '#15705a', DEBITO: '#1f5d7a', CREDITO: '#6e1a15', PIX: '#a9711a' }
@@ -24,6 +24,7 @@ export default function Caixa() {
   const [maquininhas, setMaquininhas] = useState('')
   const [erro, setErro] = useState('')
   const [carregando, setCarregando] = useState(false)
+  const [primeiraCarga, setPrimeiraCarga] = useState(true)
 
   const carregar = async () => {
     try {
@@ -37,7 +38,7 @@ export default function Caixa() {
   }
 
   useEffect(() => {
-    carregar()
+    carregar().finally(() => setPrimeiraCarga(false))
   }, [])
 
   const abrir = async (e) => {
@@ -90,7 +91,9 @@ export default function Caixa() {
 
       {erro && <p className="form-msg-erro" style={{ marginBottom: 16 }}>{erro}</p>}
 
-      {!caixa && (
+      {primeiraCarga && <Esqueleto linhas={3} altura={64} />}
+
+      {!primeiraCarga && !caixa && (
         <motion.section className="glass glass-pad" style={{ maxWidth: 460 }} {...fadeUp}>
           <div className="card-title">
             <span className="ico"><Wallet /></span>
@@ -113,7 +116,7 @@ export default function Caixa() {
         </motion.section>
       )}
 
-      {fechado && !caixa && (
+      {!primeiraCarga && fechado && !caixa && (
         <motion.section className="glass glass-pad" style={{ marginTop: 18 }} {...fadeUp}>
           <div className="card-title"><h3>Conferência do fechamento</h3></div>
           <div className="grid kpis" style={{ marginBottom: 16 }}>
@@ -136,7 +139,7 @@ export default function Caixa() {
         </motion.section>
       )}
 
-      {caixa && (
+      {!primeiraCarga && caixa && (
         <>
           {relatorio && (
             <div className="grid kpis" style={{ marginBottom: 18 }}>

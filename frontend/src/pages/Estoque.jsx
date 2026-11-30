@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Boxes, AlertTriangle, PackagePlus, Plus, Pencil, Trash2 } from 'lucide-react'
 import { api } from '../services/api'
-import { fadeUp, Modal, Spinner } from '../lib/ui'
+import { Esqueleto, fadeUp, Modal, Spinner } from '../lib/ui'
 
 const NOVO = { nome: '', unidade: 'kg', qtd_atual: '', qtd_minima: '', ingrediente: true }
 
@@ -16,6 +16,7 @@ export default function Estoque() {
   const [editando, setEditando] = useState(null)
   const [form, setForm] = useState(NOVO)
   const [salvando, setSalvando] = useState(false)
+  const [carregando, setCarregando] = useState(true)
 
   const carregar = async () => {
     try {
@@ -27,7 +28,7 @@ export default function Estoque() {
   }
 
   useEffect(() => {
-    carregar()
+    carregar().finally(() => setCarregando(false))
   }, [])
 
   const selecionado = insumos.find((i) => String(i.id) === String(insumoId))
@@ -112,7 +113,7 @@ export default function Estoque() {
         <p>Ajuste o que tem em casa, defina o mínimo e deixe o sistema avisar quando estiver acabando.</p>
       </div>
 
-      {emAlerta.length > 0 && (
+      {!carregando && emAlerta.length > 0 && (
         <motion.div className="alert-bar" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
           <AlertTriangle />
           <span>
@@ -186,6 +187,9 @@ export default function Estoque() {
               <Plus size={15} /> Novo
             </button>
           </div>
+          {carregando ? (
+            <Esqueleto linhas={5} />
+          ) : (
           <div style={{ overflowX: 'auto' }}>
             <table className="table">
               <thead>
@@ -222,6 +226,7 @@ export default function Estoque() {
               </tbody>
             </table>
           </div>
+          )}
         </motion.section>
       </div>
 

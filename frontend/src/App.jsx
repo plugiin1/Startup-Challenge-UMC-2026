@@ -109,6 +109,21 @@ function TopNav() {
   )
 }
 
+function Pagina({ children }) {
+  const { pathname } = useLocation()
+
+  return (
+    <motion.div
+      key={pathname}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <Routes>{children}</Routes>
+    </motion.div>
+  )
+}
+
 function AvisoDeInatividade() {
   const { segundosRestantes, continuar, sair } = useAuth()
 
@@ -154,7 +169,7 @@ function Rotas() {
       <TopNav />
       <AvisoDeInatividade />
       <main className="content">
-        <Routes>
+        <Pagina>
           <Route path="/comandas" element={<Comandas />} />
           <Route path="/estoque" element={<Estoque />} />
           <Route path="/caixa" element={<Caixa />} />
@@ -165,7 +180,7 @@ function Rotas() {
           <Route path="/privacidade" element={<Privacidade />} />
           <Route path="/perfil" element={<Perfil />} />
           <Route path="*" element={<Navigate to={inicial} replace />} />
-        </Routes>
+        </Pagina>
       </main>
     </div>
   )

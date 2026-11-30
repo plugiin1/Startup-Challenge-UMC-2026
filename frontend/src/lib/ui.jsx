@@ -10,6 +10,26 @@ export function Spinner({ className = '' }) {
   return <span className={`spinner ${className}`} />
 }
 
+export function Esqueleto({ linhas = 4, altura = 46 }) {
+  return (
+    <div className="esqueleto" aria-busy="true" aria-label="Carregando">
+      {Array.from({ length: linhas }).map((_, i) => (
+        <span key={i} style={{ height: altura }} />
+      ))}
+    </div>
+  )
+}
+
+export function EsqueletoGrade({ itens = 6, altura = 118 }) {
+  return (
+    <div className="esqueleto-grade" aria-busy="true" aria-label="Carregando">
+      {Array.from({ length: itens }).map((_, i) => (
+        <span key={i} style={{ height: altura }} />
+      ))}
+    </div>
+  )
+}
+
 export function Empty({ icon: Icon, children }) {
   return (
     <div className="empty">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { api } from '../services/api'
-import { brl, fadeUp } from '../lib/ui'
+import { brl, Esqueleto, fadeUp } from '../lib/ui'
 
 const hoje = () => new Date().toISOString().slice(0, 10)
 const diasAtras = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10)
@@ -15,7 +15,7 @@ export default function Relatorios() {
   const [vendas, setVendas] = useState(null)
   const [produtos, setProdutos] = useState([])
   const [erro, setErro] = useState('')
-  const [carregando, setCarregando] = useState(false)
+  const [carregando, setCarregando] = useState(true)
 
   const buscar = async () => {
     setErro('')
@@ -68,6 +68,8 @@ export default function Relatorios() {
       </div>
 
       {erro && <p className="form-msg-erro" style={{ marginBottom: 16 }}>{erro}</p>}
+
+      {carregando && !vendas && <Esqueleto linhas={4} altura={92} />}
 
       {vendas && (
         <>

@@ -14,7 +14,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { api } from '../services/api'
-import { brl, Empty, Modal, Spinner } from '../lib/ui'
+import { brl, Empty, EsqueletoGrade, Modal, Spinner } from '../lib/ui'
 
 const FORMAS = [
   { id: 'DINHEIRO', nome: 'Dinheiro', icon: Banknote },
@@ -242,6 +242,7 @@ export default function Comandas() {
   const [fechando, setFechando] = useState(false)
   const [confirmCancel, setConfirmCancel] = useState(false)
   const [criando, setCriando] = useState(false)
+  const [carregando, setCarregando] = useState(true)
   const [cancelando, setCancelando] = useState(false)
 
   const carregar = async () => {
@@ -253,8 +254,8 @@ export default function Comandas() {
   }
 
   useEffect(() => {
-    carregar()
-    api.produtos().then(setProdutos).catch((e) => setErro(e.message))
+    Promise.all([carregar(), api.produtos().then(setProdutos).catch((e) => setErro(e.message))])
+      .finally(() => setCarregando(false))
   }, [])
 
   const buffetProd = useMemo(() => produtos.find((p) => !p.baixa_ao_ativar && p.tipo === 'KG'), [produtos])
@@ -410,7 +411,7 @@ export default function Comandas() {
           </button>
         ))}
 
-        {comandas.length === 0 && (
+        {!carregando && comandas.length === 0 && (
           <p className="pos-vazio">Nenhuma comanda aberta. Toque em <b>Nova comanda</b> para começar.</p>
         )}
       </div>
@@ -435,7 +436,9 @@ export default function Comandas() {
               <input placeholder="Buscar produto..." value={busca} onChange={(e) => setBusca(e.target.value)} />
             </div>
           </div>
-          {visiveis.length ? (
+          {carregando ? (
+            <EsqueletoGrade itens={8} />
+          ) : visiveis.length ? (
             <div className="menu-grid">
               {visiveis.map((p) => (
                 <button key={p.id} className="prod-card" onClick={() => escolherProduto(p)}>
