@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from datetime import UTC, datetime
 
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -17,6 +18,12 @@ CREDENCIAIS_INVALIDAS = HTTPException(
     headers={"WWW-Authenticate": "Bearer"},
 )
 
+SESSAO_ENCERRADA = HTTPException(
+    status_code=status.HTTP_401_UNAUTHORIZED,
+    detail="A senha desta conta foi trocada. Entre de novo.",
+    headers={"WWW-Authenticate": "Bearer"},
+)
+
 def usuario_atual(
     token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db),
@@ -24,12 +31,20 @@ def usuario_atual(
     try:
         payload = decodificar_token(token)
         usuario_id = int(payload["sub"])
-    except (jwt.PyJWTError, KeyError, ValueError) as exc:
+        emitido_em = datetime.fromtimestamp(int(payload["iat"]), UTC)
+    except (jwt.PyJWTError, KeyError, ValueError, TypeError) as exc:
         raise CREDENCIAIS_INVALIDAS from exc
 
     usuario = db.get(Usuario, usuario_id)
     if usuario is None or not usuario.ativo:
         raise CREDENCIAIS_INVALIDAS
+
+    trocada_em = usuario.senha_alterada_em
+    if trocada_em is not None:
+        if trocada_em.tzinfo is None:
+            trocada_em = trocada_em.replace(tzinfo=UTC)
+        if emitido_em < trocada_em:
+            raise SESSAO_ENCERRADA
     return usuario
 
 def exigir_perfil(*perfis: str) -> Callable[[Usuario], Usuario]:

@@ -14,6 +14,8 @@ from app.routers import (
 )
 
 app = FastAPI(
+    docs_url="/docs" if settings.DOCS_ABERTOS else None,
+    redoc_url="/redoc" if settings.DOCS_ABERTOS else None,
     title="Gestao de Restaurante - API",
     description=(
         "Comandas digitais, pedidos direto para a cozinha, controle de estoque "
@@ -29,6 +31,23 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+CABECALHOS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "Cache-Control": "no-store",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+}
+
+@app.middleware("http")
+async def cabecalhos_de_seguranca(request, call_next):
+    resposta = await call_next(request)
+    for chave, valor in CABECALHOS.items():
+        resposta.headers.setdefault(chave, valor)
+    return resposta
 
 app.include_router(auth.router)
 app.include_router(produtos.router)

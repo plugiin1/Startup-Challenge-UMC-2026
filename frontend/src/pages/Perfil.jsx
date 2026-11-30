@@ -25,7 +25,7 @@ export default function Perfil() {
 
   const inicial = usuario.nome?.trim()?.[0]?.toUpperCase() || 'U'
   const iguais = nova === repetida
-  const pronto = atual.length > 0 && nova.length >= 6 && iguais && nova !== atual
+  const pronto = atual.length > 0 && nova.length >= 8 && iguais && nova !== atual
 
   const salvar = async (e) => {
     e.preventDefault()
@@ -153,7 +153,7 @@ export default function Perfil() {
               <input type="password" value={atual} onChange={(e) => setAtual(e.target.value)} autoComplete="current-password" />
             </label>
             <label className="field">
-              Nova senha (mínimo 6)
+              Nova senha (mínimo 8)
               <input type="password" value={nova} onChange={(e) => setNova(e.target.value)} autoComplete="new-password" />
             </label>
             <label className="field">
@@ -162,7 +162,7 @@ export default function Perfil() {
             </label>
 
             {repetida.length > 0 && !iguais && <p className="form-msg-erro">As duas senhas não são iguais.</p>}
-            {nova.length >= 6 && nova === atual && <p className="form-msg-erro">A senha nova precisa ser diferente da atual.</p>}
+            {nova.length >= 8 && nova === atual && <p className="form-msg-erro">A senha nova precisa ser diferente da atual.</p>}
             {erro && <p className="form-msg-erro">{erro}</p>}
             {aviso && <p className="form-msg-ok">{aviso}</p>}
 

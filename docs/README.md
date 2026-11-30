@@ -70,6 +70,8 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 
 **Servidor público paga 20% a menos no prato.** O desconto incide só sobre o item por quilo. Bebidas seguem no valor cheio, e o total já sai descontado para o caixa, para a gaveta e para o relatório.
 
+**Cinco senhas erradas trancam a conta.** Por 15 minutos, e cada tentativa fica registrada. Trocar a senha também derruba as sessões abertas em outros aparelhos.
+
 **Dado de cliente tem prazo de validade.** Nome e telefone de comandas encerradas são apagados sozinhos depois de 90 dias. A venda continua nos relatórios, sem identificar ninguém.
 
 **Toda operação sensível fica registrada.** Entradas no sistema, troca de senha, mudança de preço, movimento de estoque, comanda cancelada, caixa aberto e fechado: tudo com autor, data e detalhe, visível só para o gerente.
@@ -110,7 +112,6 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 │       ├── contexts/AuthContext.jsx
 │       ├── services/api.js
 │       └── styles.css         tema da casa em variáveis CSS
-├── supabase/migracoes.sql     ajustes de banco em instalacao que ja existe
 ├── docs/                      README, notas de versao e privacidade
 └── render.yaml                blueprint do backend
 ```
@@ -180,6 +181,7 @@ O mesmo comando roda no GitHub Actions a cada push na `main` e em cada pull requ
 | `SEED_GERENTE_SENHA` | Opcional. Senha do gerente criado pelo `seed.py` |
 | `SEED_CAIXA_SENHA` | Opcional. Senha do caixa criado pelo `seed.py` |
 | `RETENCAO_CLIENTE_DIAS` | Dias até apagar nome e telefone de comandas encerradas. Padrão `90` |
+| `DOCS_ABERTOS` | `false` esconde `/docs` e `/redoc` em produção. Padrão `true` |
 
 **`frontend/.env.local`**
 
@@ -207,7 +209,7 @@ O mesmo comando roda no GitHub Actions a cada push na `main` e em cada pull requ
    ```
 
    Troque `[YOUR-PASSWORD]` pela senha de verdade — **sem os colchetes**. Use o pooler, não a conexão direta: o plano grátis tem poucas conexões.
-3. As tabelas são criadas pelo `seed.py`, não por SQL manual. Em banco que já existe, rode `supabase/migracoes.sql` antes de publicar uma versão nova.
+3. As tabelas são criadas pelo `seed.py`, não por SQL manual. Num banco que já existe, as mudanças de estrutura de cada versão vão nas notas da versão, para rodar no SQL Editor antes de publicar.
 
 > O backend fala direto com o Postgres por SQLAlchemy. Não usamos Supabase Auth nem a Data API, então pode deixar as duas desligadas.
 

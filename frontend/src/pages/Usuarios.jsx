@@ -166,7 +166,7 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
         subtitle={trocando ? `${trocando.nome} · ${trocando.email}` : ''}
       >
         <div className="stack">
-          <label className="field">Nova senha (mínimo 6)<input type="password" value={senhaNova} onChange={(e) => setSenhaNova(e.target.value)} autoFocus /></label>
+          <label className="field">Nova senha (mínimo 8)<input type="password" value={senhaNova} onChange={(e) => setSenhaNova(e.target.value)} autoFocus /></label>
           <label className="field">Repita a nova senha<input type="password" value={senhaRepetida} onChange={(e) => setSenhaRepetida(e.target.value)} /></label>
           {senhaRepetida.length > 0 && senhaNova !== senhaRepetida && (
             <p className="form-msg-erro">As duas senhas não são iguais.</p>
@@ -178,7 +178,7 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
           <button
             className="btn btn-primary btn-block"
             onClick={salvarSenha}
-            disabled={salvando || senhaNova.length < 6 || senhaNova !== senhaRepetida}
+            disabled={salvando || senhaNova.length < 8 || senhaNova !== senhaRepetida}
           >
             {salvando ? <Spinner /> : 'Salvar nova senha'}
           </button>
@@ -189,8 +189,8 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
         <div className="stack">
           <label className="field">Nome<input value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} /></label>
           <label className="field">E-mail<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
-          <label className="field">Senha (mínimo 6)<input type="password" value={form.senha} onChange={(e) => setForm({ ...form, senha: e.target.value })} /></label>
-          <button className="btn btn-primary btn-block" onClick={criar} disabled={salvando || form.nome.length < 2 || form.senha.length < 6}>
+          <label className="field">Senha (mínimo 8)<input type="password" value={form.senha} onChange={(e) => setForm({ ...form, senha: e.target.value })} /></label>
+          <button className="btn btn-primary btn-block" onClick={criar} disabled={salvando || form.nome.length < 2 || form.senha.length < 8}>
             {salvando ? <Spinner /> : 'Criar usuário'}
           </button>
         </div>

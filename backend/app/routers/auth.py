@@ -1,20 +1,43 @@
+from datetime import UTC, datetime
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from app.core.deps import exigir_perfil, usuario_atual
-from app.core.security import criar_token, hash_senha, verificar_senha
+from app.core.security import (
+    criar_token,
+    gastar_tempo_de_verificacao,
+    hash_senha,
+    verificar_senha,
+)
 from app.database import get_db
 from app.models import Caixa, Comanda, MovEstoque, Usuario
-from app.services import log_service
+from app.services import log_service, seguranca_service
 from app.schemas import MinhaSenhaIn, SenhaIn, TokenOut, UsuarioIn, UsuarioOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 def _autenticar(db: Session, email: str, senha: str) -> Usuario:
-    usuario = db.query(Usuario).filter(Usuario.email == email.lower()).first()
+    email = email.strip().lower()
+
+    if seguranca_service.login_bloqueado(db, email):
+        espera = seguranca_service.minutos_de_espera(db, email)
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail={
+                "code": "MUITAS_TENTATIVAS",
+                "mensagem": f"Muitas tentativas seguidas. Espere {espera} minutos e tente de novo.",
+            },
+            headers={"Retry-After": str(espera * 60)},
+        )
+
+    usuario = db.query(Usuario).filter(Usuario.email == email).first()
+    if usuario is None:
+        gastar_tempo_de_verificacao()
+
     if usuario is None or not usuario.ativo or not verificar_senha(senha, usuario.senha_hash):
-        log_service.registrar(db, usuario, "LOGIN_FALHOU", "usuario", None, f"tentativa com {email.lower()}")
+        log_service.registrar(db, usuario, "LOGIN_FALHOU", "login", email, f"tentativa com {email}")
         db.commit()
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -25,7 +48,7 @@ def _autenticar(db: Session, email: str, senha: str) -> Usuario:
 @router.post("/login", response_model=TokenOut)
 def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)) -> TokenOut:
     usuario = _autenticar(db, form.username, form.password)
-    log_service.registrar(db, usuario, "LOGIN", "usuario", usuario.id)
+    log_service.registrar(db, usuario, "LOGIN", "login", usuario.email)
     db.commit()
     return TokenOut(
         access_token=criar_token(usuario.id, usuario.perfil),
@@ -48,6 +71,7 @@ def trocar_minha_senha(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "A senha nova precisa ser diferente da atual")
 
     usuario.senha_hash = hash_senha(dados.senha)
+    usuario.senha_alterada_em = datetime.now(UTC)
     log_service.registrar(db, usuario, "SENHA_TROCADA", "usuario", usuario.id, "trocou a propria senha")
     db.commit()
     db.refresh(usuario)
@@ -152,6 +176,7 @@ def trocar_senha(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Usuario nao encontrado")
 
     alvo.senha_hash = hash_senha(dados.senha)
+    alvo.senha_alterada_em = datetime.now(UTC)
     log_service.registrar(db, _, "SENHA_TROCADA", "usuario", alvo.id, f"senha de {alvo.email} trocada pelo gerente")
     db.commit()
     db.refresh(alvo)

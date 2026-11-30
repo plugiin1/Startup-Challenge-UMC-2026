@@ -5,8 +5,13 @@ import jwt
 
 from app.config import settings
 
+HASH_FALSO = bcrypt.hashpw(b"comparacao-de-tempo-constante", bcrypt.gensalt()).decode()
+
 def hash_senha(senha: str) -> str:
     return bcrypt.hashpw(senha.encode(), bcrypt.gensalt()).decode()
+
+def gastar_tempo_de_verificacao() -> None:
+    bcrypt.checkpw(b"senha-inexistente", HASH_FALSO.encode())
 
 def verificar_senha(senha: str, senha_hash: str) -> bool:
     try:
@@ -15,8 +20,9 @@ def verificar_senha(senha: str, senha_hash: str) -> bool:
         return False
 
 def criar_token(usuario_id: int, perfil: str) -> str:
-    expira = datetime.now(UTC) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
-    payload = {"sub": str(usuario_id), "perfil": perfil, "exp": expira}
+    agora = datetime.now(UTC)
+    expira = agora + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+    payload = {"sub": str(usuario_id), "perfil": perfil, "exp": expira, "iat": agora}
     return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
 
 def decodificar_token(token: str) -> dict:

@@ -17,3 +17,4 @@ class Usuario(Base):
     perfil: Mapped[str] = mapped_column(String(20))
     ativo: Mapped[bool] = mapped_column(Boolean, default=True)
     criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    senha_alterada_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

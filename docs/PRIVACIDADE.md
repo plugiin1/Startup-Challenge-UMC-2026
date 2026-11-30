@@ -96,17 +96,22 @@ A transferência internacional é permitida pelo art. 33, V, por ser necessária
 
 Implementado:
 
-- Senha nunca é guardada em texto, só o hash bcrypt
+- Senha nunca é guardada em texto, só o hash bcrypt, com mínimo de 8 caracteres
+- Proteção contra força bruta: 5 tentativas erradas bloqueiam a conta por 15 minutos
+- Trocar a senha encerra as sessões abertas, inclusive em outros aparelhos
 - Sessão com token assinado e validade de 12 horas
 - Acesso por perfil: o caixa não vê usuários, logs, dados pessoais nem o cardápio
+- Conta desativada ou excluída perde o acesso na hora, mesmo com token válido na mão
+- O tempo de resposta do login é o mesmo para e-mail existente e inexistente, para não revelar quem tem conta
+- Cabeçalhos de segurança em toda resposta da API e da aplicação, incluindo política de conteúdo e bloqueio de carregamento em moldura
 - Nenhum segredo no repositório; as credenciais ficam em variáveis de ambiente
 - HTTPS em toda a comunicação, CORS restrito às origens do restaurante
 - Registro de toda entrada no sistema, inclusive das tentativas que falharam
 
 Recomendado e ainda não implementado:
 
-- Limite de tentativas de login, contra força bruta
 - Backup com restauração testada (o Supabase faz backup automático; falta testar a restauração)
+- Segundo fator de autenticação, caso o sistema passe a ter dados de mais unidades
 
 ---
 
