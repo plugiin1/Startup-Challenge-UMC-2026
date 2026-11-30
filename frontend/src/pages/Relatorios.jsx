@@ -46,7 +46,7 @@ export default function Relatorios() {
     <div>
       <div className="page-head">
         <div className="eyebrow">Gerência</div>
-        <h1>Relatórios</h1>
+        <h1>Dashboard</h1>
         <p>Vendas por período e os produtos que mais faturam.</p>
       </div>
 

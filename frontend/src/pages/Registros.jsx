@@ -78,7 +78,7 @@ export default function Registros() {
     <div>
       <div className="page-head">
         <div className="eyebrow">Gerência</div>
-        <h1>Registros</h1>
+        <h1>Logs</h1>
         <p>Quem fez o quê e quando, nas operações que mexem em dinheiro, estoque, acesso e dados pessoais.</p>
       </div>
 

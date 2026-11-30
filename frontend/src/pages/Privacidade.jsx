@@ -201,7 +201,7 @@ export default function Privacidade() {
             registrado, porque a nota e a contabilidade exigem isso.
           </p>
           <p className="muted" style={{ fontSize: 12.5 }}>
-            Esta ação fica guardada nos Registros, com seu nome e a data.
+            Esta ação fica guardada nos Logs, com seu nome e a data.
           </p>
           <button className="btn btn-danger btn-block btn-lg" onClick={anonimizar} disabled={ocupado}>
             {ocupado ? <Spinner /> : 'Apagar os dados'}

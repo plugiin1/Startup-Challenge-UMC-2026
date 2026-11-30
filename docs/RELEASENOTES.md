@@ -26,13 +26,13 @@ Insumos com unidade, saldo e mínimo. Ficha técnica ligando cada prato aos ingr
 
 Abertura com valor inicial, acompanhamento do movimento durante o serviço e fechamento comparando três números: o que o sistema registrou, o que foi contado na gaveta e o que a maquininha reporta — com a diferença calculada.
 
-### 📊 Relatórios
+### 📊 Dashboard
 
 Vendas por dia e ranking dos itens mais vendidos no período.
 
 ### 👥 Equipe
 
-Dois perfis. O **gerente** vê tudo e cadastra, ativa, remove e troca a senha dos caixas. O **caixa** opera comandas, estoque, caixa e relatórios.
+Dois perfis. O **gerente** vê tudo e cadastra, ativa, remove e troca a senha dos caixas. O **caixa** opera comandas, caixa, estoque e dashboard.
 
 Cada pessoa tem a aba **Meu perfil**, onde vê seus dados de acesso e troca a própria senha informando a atual.
 
@@ -55,7 +55,7 @@ Estas valem no servidor, não só na tela. Não dá para burlar por engano nem c
 
 ### 🔒 Registros e privacidade
 
-O gerente tem uma tela de **Registros** com quem fez o quê e quando: entradas no sistema e tentativas que falharam, trocas de senha, mudanças de preço, movimentos de estoque, comandas canceladas e caixas abertos e fechados.
+O gerente tem uma tela de **Logs** com quem fez o quê e quando: entradas no sistema e tentativas que falharam, trocas de senha, mudanças de preço, movimentos de estoque, comandas canceladas e caixas abertos e fechados.
 
 A tela **Dados e privacidade** atende aos pedidos previstos na LGPD: busca pelo nome ou telefone, entrega dos dados em arquivo aberto e exclusão do que identifica a pessoa, mantendo a venda nos relatórios por obrigação fiscal.
 

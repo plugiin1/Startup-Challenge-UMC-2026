@@ -18,13 +18,13 @@ import { Spinner } from './lib/ui'
 
 const MENU = [
   { path: '/comandas', nome: 'Comandas', perfis: ['GERENTE', 'CAIXA'] },
-  { path: '/estoque', nome: 'Estoque', perfis: ['GERENTE', 'CAIXA'] },
-  { path: '/caixa', nome: 'Caixa', perfis: ['GERENTE', 'CAIXA'] },
-  { path: '/relatorios', nome: 'Relatórios', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/cardapio', nome: 'Cardápio', perfis: ['GERENTE'] },
+  { path: '/caixa', nome: 'Caixa', perfis: ['GERENTE', 'CAIXA'] },
+  { path: '/estoque', nome: 'Estoque', perfis: ['GERENTE', 'CAIXA'] },
+  { path: '/relatorios', nome: 'Dashboard', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/usuarios', nome: 'Usuários', perfis: ['GERENTE'] },
-  { path: '/registros', nome: 'Registros', perfis: ['GERENTE'] },
   { path: '/privacidade', nome: 'Dados e privacidade', perfis: ['GERENTE'] },
+  { path: '/registros', nome: 'Logs', perfis: ['GERENTE'] },
   { path: '/perfil', nome: 'Meu perfil', perfis: ['GERENTE', 'CAIXA'] },
 ]
 

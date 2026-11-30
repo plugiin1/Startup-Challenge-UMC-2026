@@ -44,9 +44,9 @@ Um sistema só, aberto no navegador do caixa, que acompanha o prato do momento d
 | **Cardápio** | O que está no buffet hoje, com ativação item a item e baixa automática de estoque |
 | **Estoque** | Insumos, ficha técnica, entrada e saída, alerta de mínimo |
 | **Caixa** | Abertura, conferência ao vivo e fechamento comparando sistema, gaveta e maquininhas |
-| **Relatórios** | Vendas por dia e ranking dos itens mais vendidos |
+| **Dashboard** | Vendas por dia e ranking dos itens mais vendidos |
 | **Usuários** | O gerente cadastra, ativa, remove e troca a senha dos caixas da equipe |
-| **Registros** | O gerente vê quem fez o quê e quando, nas operações sensíveis |
+| **Logs** | O gerente vê quem fez o quê e quando, nas operações sensíveis |
 | **Dados e privacidade** | Atende aos pedidos de acesso e exclusão dos clientes, conforme a LGPD |
 | **Meu perfil** | Cada pessoa vê seus dados de acesso e troca a própria senha |
 
@@ -104,8 +104,8 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 │   └── requirements.txt
 ├── frontend/
 │   └── src/
-│       ├── pages/             Login, Comandas, Cardapio, Estoque, Caixa, Relatorios,
-│       │                      Usuarios, Registros, Privacidade, Perfil
+│       ├── pages/             Login, Comandas, Cardapio, Caixa, Estoque, Relatorios,
+│       │                      Usuarios, Privacidade, Registros, Perfil
 │       ├── components/Logo.jsx
 │       ├── contexts/AuthContext.jsx
 │       ├── services/api.js
@@ -119,8 +119,8 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 
 | Perfil | Vê |
 | :-- | :-- |
-| **Gerente** | Tudo, mais Cardápio e Usuários |
-| **Caixa** | Comandas, Estoque, Caixa e Relatórios |
+| **Gerente** | Tudo, mais Cardápio, Usuários, Dados e privacidade e Logs |
+| **Caixa** | Comandas, Caixa, Estoque e Dashboard |
 
 Os dois veem **Meu perfil**, onde trocam a própria senha.
 

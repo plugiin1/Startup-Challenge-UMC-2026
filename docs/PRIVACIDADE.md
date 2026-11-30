@@ -62,7 +62,7 @@ O sistema **não compartilha** dados com terceiros para marketing. Não há inte
 
 Prazo de resposta ao titular: **15 dias**, conforme o art. 19, §1º.
 
-Toda entrega e toda exclusão ficam registradas em **Registros**, com o nome de quem executou e a data, que é a prova de atendimento exigida pelo art. 6º, X.
+Toda entrega e toda exclusão ficam registradas em **Logs**, com o nome de quem executou e a data, que é a prova de atendimento exigida pelo art. 6º, X.
 
 ---
 
@@ -98,7 +98,7 @@ Implementado:
 
 - Senha nunca é guardada em texto, só o hash bcrypt
 - Sessão com token assinado e validade de 12 horas
-- Acesso por perfil: o caixa não vê usuários, registros, dados pessoais nem o cardápio
+- Acesso por perfil: o caixa não vê usuários, logs, dados pessoais nem o cardápio
 - Nenhum segredo no repositório; as credenciais ficam em variáveis de ambiente
 - HTTPS em toda a comunicação, CORS restrito às origens do restaurante
 - Registro de toda entrada no sistema, inclusive das tentativas que falharam
@@ -130,6 +130,6 @@ A LGPD não se cumpre só com software. Estes pontos são decisão e documento, 
 
 **Um cliente pediu para ser esquecido.** Mesma tela → **Apagar os dados**. Explique que o valor da compra continua no sistema por exigência fiscal, mas sem o nome dele.
 
-**Desconfiança de acesso indevido.** Registros → filtre por "Tentativas que falharam" ou pelo período. Cada linha tem quem, o quê e quando.
+**Desconfiança de acesso indevido.** Logs → filtre por "Tentativas que falharam" ou pelo período. Cada linha tem quem, o quê e quando.
 
 **Alguém saiu da equipe.** Usuários → excluir. O histórico de vendas permanece, o acesso morre na hora.
