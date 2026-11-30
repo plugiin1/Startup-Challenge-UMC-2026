@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { UserPlus, Power, Trash2, KeyRound } from 'lucide-react'
+import { Check, Eye, EyeOff, UserPlus, Power, Trash2, KeyRound } from 'lucide-react'
 import { api } from '../services/api'
-import { Modal, Spinner } from '../lib/ui'
+import { Confirmar, Modal, Spinner } from '../lib/ui'
 
 const COR = { GERENTE: '#6e1a15', CAIXA: '#1f5d7a' }
 const VAZIO = { nome: '', email: '', senha: '', perfil: 'CAIXA' }
@@ -16,11 +16,36 @@ export default function Usuarios() {
   const [senhaNova, setSenhaNova] = useState('')
   const [senhaRepetida, setSenhaRepetida] = useState('')
   const [aviso, setAviso] = useState('')
+  const [verSenha, setVerSenha] = useState(false)
+  const [excluindo, setExcluindo] = useState(null)
 
   const carregar = () => api.usuarios().then(setLista).catch((e) => setErro(e.message))
   useEffect(() => {
     carregar()
   }, [])
+
+  const senha = form.senha
+  const contaDoEmail = form.email.split('@')[0].toLowerCase()
+  const regrasDaSenha = [
+    { texto: 'Pelo menos 8 caracteres', ok: senha.length >= 8 },
+    { texto: 'Nada de sequência nem caractere repetido', ok: senha.length >= 8 && new Set(senha).size > 2 && !/^(0123456789|1234567890|12345678|87654321)/.test(senha) },
+    {
+      texto: 'Sem o nome do restaurante nem o e-mail da pessoa',
+      ok:
+        senha.length >= 8 &&
+        !/gohan|buffet|restaurante/i.test(senha) &&
+        (contaDoEmail.length < 3 || !senha.toLowerCase().includes(contaDoEmail)),
+    },
+  ]
+  const senhaValida = regrasDaSenha.every((r) => r.ok)
+
+  const abrirNovo = () => {
+    setForm(VAZIO)
+    setErro('')
+    setAviso('')
+    setVerSenha(false)
+    setNovo(true)
+  }
 
   const criar = async () => {
     setSalvando(true)
@@ -68,19 +93,15 @@ export default function Usuarios() {
     }
   }
 
-  const excluir = async (u) => {
-    const ok = window.confirm(
-      `Excluir ${u.nome} de vez?
-
-O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa ação não pode ser desfeita.`,
-    )
-    if (!ok) return
+  const excluir = async () => {
     setErro('')
     try {
-      await api.removerUsuario(u.id)
+      await api.removerUsuario(excluindo.id)
+      setExcluindo(null)
       carregar()
     } catch (e) {
       setErro(e.message)
+      setExcluindo(null)
     }
   }
 
@@ -97,7 +118,7 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
 
       <div className="row spread" style={{ marginBottom: 16 }}>
         <span className="muted">{lista.length} usuários</span>
-        <button className="btn btn-primary" onClick={() => setNovo(true)}>
+        <button className="btn btn-primary" onClick={abrirNovo}>
           <UserPlus size={16} /> Novo usuário
         </button>
       </div>
@@ -142,7 +163,7 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
                           <button className="btn btn-sm btn-ghost" onClick={() => alternar(u.id)}>
                             <Power size={14} /> {u.ativo ? 'Desativar' : 'Ativar'}
                           </button>
-                          <button className="btn btn-sm btn-ghost danger" title="Excluir usuário" onClick={() => excluir(u)}>
+                          <button className="btn btn-sm btn-ghost danger" title="Excluir usuário" onClick={() => setExcluindo(u)}>
                             <Trash2 size={14} />
                           </button>
                         </>
@@ -158,6 +179,20 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
           </table>
         </div>
       </section>
+
+      <Confirmar
+        aberto={!!excluindo}
+        titulo="Excluir usuário"
+        subtitulo={excluindo ? `${excluindo.nome} · ${excluindo.email}` : ''}
+        acao="Excluir usuário"
+        onConfirmar={excluir}
+        onCancelar={() => setExcluindo(null)}
+      >
+        <p style={{ fontSize: 14 }}>
+          A pessoa perde o acesso na hora e não dá para voltar atrás. O histórico de vendas, caixas
+          e movimentos de estoque continua guardado, só deixa de ter o nome dela.
+        </p>
+      </Confirmar>
 
       <Modal
         open={!!trocando}
@@ -187,10 +222,40 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
 
       <Modal open={novo} onClose={() => !salvando && setNovo(false)} title="Novo usuário" subtitle="Gerentes não podem ser criados por aqui.">
         <div className="stack">
-          <label className="field">Nome<input value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} /></label>
+          <label className="field">Nome<input value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} autoFocus /></label>
           <label className="field">E-mail<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
-          <label className="field">Senha (mínimo 8)<input type="password" value={form.senha} onChange={(e) => setForm({ ...form, senha: e.target.value })} /></label>
-          <button className="btn btn-primary btn-block" onClick={criar} disabled={salvando || form.nome.length < 2 || form.senha.length < 8}>
+          <label className="field">
+            Senha
+            <span className="campo-senha">
+              <input
+                type={verSenha ? 'text' : 'password'}
+                value={form.senha}
+                onChange={(e) => setForm({ ...form, senha: e.target.value })}
+              />
+              <button
+                type="button"
+                className="olho"
+                onClick={() => setVerSenha((v) => !v)}
+                title={verSenha ? 'Esconder a senha' : 'Mostrar a senha'}
+                aria-label={verSenha ? 'Esconder a senha' : 'Mostrar a senha'}
+              >
+                {verSenha ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
+            </span>
+          </label>
+
+          <ul className="regras-senha">
+            {regrasDaSenha.map((r) => (
+              <li key={r.texto} className={r.ok ? 'ok' : ''}>
+                <span className="marca">{r.ok ? <Check size={12} /> : null}</span>
+                {r.texto}
+              </li>
+            ))}
+          </ul>
+
+          {erro && <p className="form-msg-erro">{erro}</p>}
+
+          <button className="btn btn-primary btn-block" onClick={criar} disabled={salvando || form.nome.length < 2 || !senhaValida}>
             {salvando ? <Spinner /> : 'Criar usuário'}
           </button>
         </div>
