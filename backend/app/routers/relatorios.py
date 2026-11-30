@@ -89,7 +89,10 @@ def produtos_mais_vendidos(
 
     agg: dict[int, dict] = {}
     for it in itens:
-        e = agg.setdefault(it.produto_id, {"nome": it.produto_nome, "qtd": 0.0, "receita": 0.0})
+        e = agg.setdefault(
+            it.produto_id,
+            {"nome": it.produto_nome, "tipo": it.produto_tipo, "qtd": 0.0, "receita": 0.0},
+        )
         e["qtd"] += it.quantidade_cobrada
         e["receita"] += it.subtotal
 
@@ -98,6 +101,7 @@ def produtos_mais_vendidos(
         ProdutoVendidoOut(
             produto_id=pid,
             produto_nome=v["nome"],
+            tipo=v["tipo"],
             quantidade=round(v["qtd"], 3),
             receita=round(v["receita"], 2),
         )

@@ -15,5 +15,6 @@ class RelatorioVendasOut(BaseModel):
 class ProdutoVendidoOut(BaseModel):
     produto_id: int
     produto_nome: str
+    tipo: str = "UNIDADE"
     quantidade: float
     receita: float

@@ -42,6 +42,11 @@ export default function Relatorios() {
   const maxDia = vendas && vendas.por_dia.length ? Math.max(...vendas.por_dia.map((d) => d.total)) : 1
   const maxProd = produtos.length ? Math.max(...produtos.map((p) => p.receita)) : 1
 
+  const quantidade = (p) =>
+    p.tipo === 'KG'
+      ? `${Number(p.quantidade).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })} kg`
+      : `${Number(p.quantidade).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} un`
+
   return (
     <div>
       <div className="page-head">
@@ -134,13 +139,13 @@ export default function Relatorios() {
               <div style={{ overflowX: 'auto' }}>
                 <table className="table">
                   <thead>
-                    <tr><th>Produto</th><th className="num">Quantidade</th><th className="num">Receita</th><th style={{ width: '32%' }}></th></tr>
+                    <tr><th>Produto</th><th className="num">Saiu</th><th className="num">Receita</th><th style={{ width: '28%' }}>Participação</th></tr>
                   </thead>
                   <tbody>
                     {produtos.map((p) => (
                       <tr key={p.produto_id}>
                         <td>{p.produto_nome}</td>
-                        <td className="num mono">{p.quantidade}</td>
+                        <td className="num mono">{quantidade(p)}</td>
                         <td className="num mono">{brl(p.receita)}</td>
                         <td>
                           <div className="track"><div className="bar" style={{ width: `${Math.max(4, (p.receita / maxProd) * 100)}%`, background: '#c2601f' }} /></div>
