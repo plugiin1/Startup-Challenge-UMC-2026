@@ -438,13 +438,13 @@ export default function Comandas() {
           {visiveis.length ? (
             <div className="menu-grid">
               {visiveis.map((p) => (
-                <motion.button key={p.id} layout whileTap={{ scale: 0.97 }} className="prod-card" onClick={() => escolherProduto(p)}>
+                <button key={p.id} className="prod-card" onClick={() => escolherProduto(p)}>
                   <span className="pn">{p.nome}</span>
                   <span className="pbottom">
                     <span className="pp">{brl(p.preco)}</span>
                     {p.tipo === 'KG' && <span className="ptag">por kg</span>}
                   </span>
-                </motion.button>
+                </button>
               ))}
             </div>
           ) : (
@@ -456,7 +456,7 @@ export default function Comandas() {
           {!ativa ? (
             <Empty icon={Receipt}>Selecione ou abra uma comanda no nome do cliente.</Empty>
           ) : (
-            <motion.div key={ativa.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <motion.div key={ativa.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.14 }}>
               <div className="order-head">
                 <div>
                   <h3>{ativa.cliente}</h3>

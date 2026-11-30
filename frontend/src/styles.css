@@ -811,7 +811,6 @@ label.field {
   position: fixed;
   inset: 0;
   background: rgba(33, 29, 26, 0.45);
-  backdrop-filter: blur(2px);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -2281,4 +2280,21 @@ label.field {
 }
 .stat .label {
   font-weight: 700;
+}
+
+.item-card,
+.prod-card,
+.table-chip,
+.comanda-nova,
+.filtro,
+.btn {
+  transition-duration: 0.12s;
+}
+.item-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-2);
+}
+.modal {
+  will-change: transform, opacity;
 }

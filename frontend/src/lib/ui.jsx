@@ -28,14 +28,15 @@ export function Modal({ open, onClose, title, subtitle, children }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.12, ease: 'easeOut' }}
           onClick={onClose}
         >
           <motion.div
             className="glass modal"
-            initial={{ scale: 0.92, y: 16, opacity: 0 }}
+            initial={{ scale: 0.97, y: 8, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.95, y: 10, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+            exit={{ scale: 0.98, y: 4, opacity: 0 }}
+            transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="row spread" style={{ marginBottom: 4 }}>
@@ -54,7 +55,7 @@ export function Modal({ open, onClose, title, subtitle, children }) {
 }
 
 export const fadeUp = {
-  initial: { opacity: 0, y: 14 },
+  initial: { opacity: 0, y: 8 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.18, ease: 'easeOut' },
 }

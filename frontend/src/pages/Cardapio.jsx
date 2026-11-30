@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
 import { AlertTriangle, Plus, Pencil, Power, Search, Trash2, UtensilsCrossed } from 'lucide-react'
 import { api } from '../services/api'
 import { brl, Modal, Spinner } from '../lib/ui'
@@ -268,12 +267,8 @@ export default function Cardapio() {
     const linhas = fichas[p.id] || []
 
     return (
-      <motion.article
-        layout
+      <article
         className={`item-card ${p.ativo ? 'on' : ''} ${p.essencial ? 'fixo' : ''} ${bloqueado ? 'blocked' : ''}`}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
       >
         <div className="item-top">
           <div>
@@ -331,7 +326,7 @@ export default function Cardapio() {
             </>
           )}
         </div>
-      </motion.article>
+      </article>
     )
   }
 
