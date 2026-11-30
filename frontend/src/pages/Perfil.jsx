@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { AlertTriangle, Eye, EyeOff, KeyRound, Mail, ShieldCheck, Trash2, UserRound } from 'lucide-react'
+import { AlertTriangle, Check, Eye, EyeOff, KeyRound, Mail, ShieldCheck, Trash2, UserRound } from 'lucide-react'
 import { api } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
 import { fadeUp, Modal, Spinner } from '../lib/ui'
@@ -10,6 +10,12 @@ const mascarar = (email) => {
   if (!dominio) return email
   const visivel = usuario.slice(0, 2)
   return `${visivel}${'•'.repeat(Math.max(3, usuario.length - 2))}@${dominio}`
+}
+
+const sequencial = (valor) => {
+  if (!/^\d+$/.test(valor) || valor.length < 4) return false
+  const passos = new Set([...valor].slice(1).map((c, i) => c.charCodeAt(0) - valor.charCodeAt(i)))
+  return passos.size === 1 && (passos.has(1) || passos.has(-1))
 }
 
 const DESCRICAO = {
@@ -30,8 +36,15 @@ export default function Perfil() {
   const [erroExcluir, setErroExcluir] = useState('')
   const [unicoGerente, setUnicoGerente] = useState(false)
   const [mostrarEmail, setMostrarEmail] = useState(false)
+  const [mostrarSenha, setMostrarSenha] = useState(false)
 
   const inicial = usuario.nome?.trim()?.[0]?.toUpperCase() || 'U'
+  const tipoSenha = mostrarSenha ? 'text' : 'password'
+  const regras = [
+    { texto: 'Pelo menos 8 caracteres', ok: nova.length >= 8 },
+    { texto: 'Nada de sequência nem caractere repetido', ok: nova.length >= 8 && new Set(nova).size > 2 && !sequencial(nova) },
+    { texto: 'Sem o nome do restaurante nem o seu e-mail', ok: nova.length >= 8 && !/gohan|buffet|restaurante/i.test(nova) && !nova.toLowerCase().includes(usuario.email.split('@')[0].toLowerCase()) },
+  ]
   const iguais = nova === repetida
   const pronto = atual.length > 0 && nova.length >= 8 && iguais && nova !== atual
 
@@ -160,7 +173,7 @@ export default function Perfil() {
           </div>
         </motion.section>
 
-        <motion.section className="glass glass-pad" {...fadeUp}>
+        <motion.section className="glass glass-pad perfil-card" {...fadeUp}>
           <div className="card-title">
             <span className="ico"><KeyRound /></span>
             <h3>Trocar minha senha</h3>
@@ -169,16 +182,36 @@ export default function Perfil() {
           <form className="stack" onSubmit={salvar}>
             <label className="field">
               Senha atual
-              <input type="password" value={atual} onChange={(e) => setAtual(e.target.value)} autoComplete="current-password" />
+              <span className="campo-senha">
+                <input type={tipoSenha} value={atual} onChange={(e) => setAtual(e.target.value)} autoComplete="current-password" />
+                <button
+                  type="button"
+                  className="olho"
+                  onClick={() => setMostrarSenha((v) => !v)}
+                  title={mostrarSenha ? 'Esconder as senhas' : 'Mostrar as senhas'}
+                  aria-label={mostrarSenha ? 'Esconder as senhas' : 'Mostrar as senhas'}
+                >
+                  {mostrarSenha ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </span>
             </label>
             <label className="field">
-              Nova senha (mínimo 8)
-              <input type="password" value={nova} onChange={(e) => setNova(e.target.value)} autoComplete="new-password" />
+              Nova senha
+              <input type={tipoSenha} value={nova} onChange={(e) => setNova(e.target.value)} autoComplete="new-password" />
             </label>
             <label className="field">
               Repita a nova senha
-              <input type="password" value={repetida} onChange={(e) => setRepetida(e.target.value)} autoComplete="new-password" />
+              <input type={tipoSenha} value={repetida} onChange={(e) => setRepetida(e.target.value)} autoComplete="new-password" />
             </label>
+
+            <ul className="regras-senha">
+              {regras.map((r) => (
+                <li key={r.texto} className={r.ok ? 'ok' : ''}>
+                  <span className="marca">{r.ok ? <Check size={12} /> : null}</span>
+                  {r.texto}
+                </li>
+              ))}
+            </ul>
 
             {repetida.length > 0 && !iguais && <p className="form-msg-erro">As duas senhas não são iguais.</p>}
             {nova.length >= 8 && nova === atual && <p className="form-msg-erro">A senha nova precisa ser diferente da atual.</p>}
@@ -190,8 +223,9 @@ export default function Perfil() {
             </button>
           </form>
 
-          <p className="muted" style={{ fontSize: 12.5, marginTop: 12 }}>
-            Sua sessão continua aberta depois da troca. A senha nova passa a valer no próximo login.
+          <p className="muted" style={{ fontSize: 12.5, marginTop: 'auto', paddingTop: 14 }}>
+            Sua sessão continua aberta depois da troca. A senha nova passa a valer no próximo login,
+            e as sessões abertas em outros aparelhos caem na hora.
           </p>
         </motion.section>
       </div>
