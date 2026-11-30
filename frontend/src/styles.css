@@ -1995,8 +1995,8 @@ label.field {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  padding: 4px 6px 4px 10px;
-  border-radius: 999px;
+  padding: 5px 7px 5px 11px;
+  border-radius: 10px;
   border: 1px solid transparent;
   transition: background 0.15s, border-color 0.15s;
 }
@@ -2131,11 +2131,13 @@ label.field {
   display: inline-flex;
   text-decoration: none;
   border-radius: 10px;
-  padding: 4px 6px;
-  transition: background 0.15s;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
 }
 .nav-logo:hover {
   background: var(--surface-2);
+  border-color: var(--border);
 }
 
 .comanda-nova {
@@ -2399,4 +2401,51 @@ input:-webkit-autofill:focus {
 
 .privacidade-busca .btn {
   transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.perfil-sair {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.glass-pad .perfil-sair:first-child {
+  margin-top: 0;
+}
+.aviso-bloqueio {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  border: 1px solid #ecdcb8;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.aviso-bloqueio svg {
+  color: var(--amber);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.aviso-bloqueio b {
+  display: block;
+  color: var(--amber);
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.btn-perigo {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.btn-perigo:hover {
+  background: #8e1a12;
+  border-color: #8e1a12;
+}
+
+.perfil-card {
+  display: flex;
+  flex-direction: column;
 }

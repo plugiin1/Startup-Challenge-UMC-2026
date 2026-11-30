@@ -34,7 +34,7 @@ def test_unico_gerente_nao_pode_excluir_a_propria_conta(cliente, gerente):
     resposta = cliente.delete("/auth/me", headers=gerente)
 
     assert resposta.status_code == 409
-    assert "unico gerente" in resposta.json()["detail"]
+    assert resposta.json()["detail"]["code"] == "UNICO_GERENTE"
     assert cliente.get("/auth/me", headers=gerente).status_code == 200
 
 def test_caixa_pode_excluir_a_propria_conta(cliente, caixa):

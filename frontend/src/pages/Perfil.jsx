@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { AlertTriangle, KeyRound, Mail, ShieldCheck, Trash2, UserRound } from 'lucide-react'
 import { api } from '../services/api'
@@ -21,6 +21,7 @@ export default function Perfil() {
   const [excluindo, setExcluindo] = useState(false)
   const [confirmando, setConfirmando] = useState(false)
   const [erroExcluir, setErroExcluir] = useState('')
+  const [unicoGerente, setUnicoGerente] = useState(false)
 
   const inicial = usuario.nome?.trim()?.[0]?.toUpperCase() || 'U'
   const iguais = nova === repetida
@@ -44,6 +45,17 @@ export default function Perfil() {
     }
   }
 
+  useEffect(() => {
+    if (usuario.perfil !== 'GERENTE') return
+    api
+      .usuarios()
+      .then((lista) => {
+        const gerentes = lista.filter((u) => u.perfil === 'GERENTE' && u.ativo)
+        setUnicoGerente(gerentes.length <= 1)
+      })
+      .catch(() => {})
+  }, [usuario.perfil])
+
   const excluirConta = async () => {
     setExcluindo(true)
     setErroExcluir('')
@@ -51,7 +63,11 @@ export default function Perfil() {
       await api.excluirMinhaConta()
       sair()
     } catch (err) {
-      setErroExcluir(err.message)
+      if (err.code === 'UNICO_GERENTE') {
+        setUnicoGerente(true)
+        setConfirmando(false)
+      }
+      setErroExcluir(err.code === 'UNICO_GERENTE' ? '' : err.message)
       setExcluindo(false)
     }
   }
@@ -65,7 +81,7 @@ export default function Perfil() {
       </div>
 
       <div className="grid grid-2">
-        <motion.section className="glass glass-pad" {...fadeUp}>
+        <motion.section className="glass glass-pad perfil-card" {...fadeUp}>
           <div className="perfil-topo">
             <div className="perfil-avatar">{inicial}</div>
             <div>
@@ -95,6 +111,34 @@ export default function Perfil() {
           <p className="muted" style={{ fontSize: 12.5, marginTop: 14 }}>
             {DESCRICAO[usuario.perfil]} Para mudar nome, e-mail ou perfil, fale com o gerente.
           </p>
+
+          <div className="perfil-sair">
+            {unicoGerente ? (
+              <div className="aviso-bloqueio">
+                <AlertTriangle size={17} />
+                <span>
+                  <b>Sua conta não pode ser excluída.</b>
+                  Você é o único gerente ativo. Se a sua conta sumisse, ninguém conseguiria
+                  administrar o restaurante. Cadastre outro gerente antes.
+                </span>
+              </div>
+            ) : (
+              <>
+                <p className="muted" style={{ fontSize: 12.5, marginBottom: 10 }}>
+                  Ao excluir, você perde o acesso na hora e não dá para voltar atrás. As vendas, os
+                  caixas e os movimentos que você registrou continuam guardados, só deixam de ter
+                  seu nome.
+                </p>
+                {erroExcluir && <p className="form-msg-erro" style={{ marginBottom: 10 }}>{erroExcluir}</p>}
+                <button
+                  className="btn btn-danger btn-sm"
+                  onClick={() => { setErroExcluir(''); setConfirmando(true) }}
+                >
+                  <Trash2 size={15} /> Excluir minha conta
+                </button>
+              </>
+            )}
+          </div>
         </motion.section>
 
         <motion.section className="glass glass-pad" {...fadeUp}>
@@ -133,21 +177,6 @@ export default function Perfil() {
         </motion.section>
       </div>
 
-      <motion.section className="glass glass-pad zona-perigo" {...fadeUp}>
-        <div className="card-title">
-          <span className="ico"><AlertTriangle /></span>
-          <h3>Excluir minha conta</h3>
-        </div>
-        <p>
-          Você perde o acesso na hora e não dá para voltar atrás. As vendas, os caixas e os
-          movimentos de estoque que você registrou continuam guardados, só deixam de ter seu nome.
-        </p>
-        {erroExcluir && <p className="form-msg-erro" style={{ marginBottom: 12 }}>{erroExcluir}</p>}
-        <button className="btn btn-danger" onClick={() => { setErroExcluir(''); setConfirmando(true) }}>
-          <Trash2 size={15} /> Excluir minha conta
-        </button>
-      </motion.section>
-
       <Modal
         open={confirmando}
         onClose={() => !excluindo && setConfirmando(false)}
@@ -155,13 +184,13 @@ export default function Perfil() {
         subtitle={usuario.email}
       >
         <div className="stack">
-          <p style={{ fontSize: 14 }}>
-            Tem certeza? Ao confirmar, você sai do sistema e <b>não consegue mais entrar</b> com
-            este e-mail.
+          <p style={{ fontSize: 14.5 }}>
+            Ao confirmar, você sai do sistema agora e <b>não consegue mais entrar</b> com este
+            e-mail. Não dá para desfazer.
           </p>
           {erroExcluir && <p className="form-msg-erro">{erroExcluir}</p>}
-          <button className="btn btn-danger btn-block btn-lg" onClick={excluirConta} disabled={excluindo}>
-            {excluindo ? <Spinner /> : 'Sim, excluir minha conta'}
+          <button className="btn btn-perigo btn-block btn-lg" onClick={excluirConta} disabled={excluindo}>
+            {excluindo ? <Spinner /> : <><Trash2 size={17} /> Sim, excluir minha conta</>}
           </button>
           <button className="btn btn-block" onClick={() => setConfirmando(false)} disabled={excluindo}>
             Não, voltar

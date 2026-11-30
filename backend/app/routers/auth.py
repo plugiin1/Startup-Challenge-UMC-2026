@@ -71,8 +71,10 @@ def excluir_minha_conta(
         if outros == 0:
             raise HTTPException(
                 status.HTTP_409_CONFLICT,
-                "Voce e o unico gerente do sistema. Promova ou cadastre outro gerente "
-                "antes de excluir a sua conta, senao ninguem conseguiria administrar o restaurante.",
+                {
+                    "code": "UNICO_GERENTE",
+                    "mensagem": "Voce e o unico gerente ativo do sistema.",
+                },
             )
 
     log_service.registrar(db, usuario, "USUARIO_EXCLUIDO", "usuario", usuario.id, f"{usuario.email} excluiu a propria conta")
