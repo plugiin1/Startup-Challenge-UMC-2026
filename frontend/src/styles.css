@@ -1123,19 +1123,37 @@ label.field {
 .auth-form {
   display: grid;
   place-items: center;
-  padding: 30px;
+  padding: 40px 36px;
   background: var(--bg);
 }
 .auth-card {
   width: 100%;
-  max-width: 380px;
+  max-width: 480px;
 }
 .auth-card .brand {
-  margin-bottom: 22px;
+  margin-bottom: 30px;
 }
 .auth-card h1 {
-  font-size: 24px;
-  margin-bottom: 6px;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+.auth-card .field {
+  font-size: 15px;
+}
+.auth-card .field input {
+  font-size: 17px;
+  padding: 15px 16px;
+}
+.auth-card .campo-senha .olho {
+  width: 38px;
+  height: 38px;
+}
+.auth-card .btn-lg {
+  padding: 16px 20px;
+  font-size: 17px;
+}
+.auth-card .stack {
+  gap: 16px;
 }
 .quick-logins {
   display: grid;
@@ -1709,7 +1727,7 @@ label.field {
   gap: 10px;
   margin-bottom: 10px;
 }
-.cardapio-bar .busca {
+.busca {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1720,7 +1738,7 @@ label.field {
   padding: 0 12px;
   color: var(--faint);
 }
-.cardapio-bar .busca input {
+.busca input {
   border: none;
   background: transparent;
   padding: 10px 0;
@@ -2297,4 +2315,40 @@ label.field {
 }
 .modal {
   will-change: transform, opacity;
+}
+
+.busca:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(110, 26, 21, 0.13);
+}
+.busca svg {
+  flex-shrink: 0;
+}
+.busca .btn {
+  margin: 5px -8px 5px 0;
+}
+
+.privacidade-busca {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.privacidade-busca .busca {
+  flex: 1 1 auto;
+  padding: 2px 14px;
+}
+.privacidade-busca .busca input {
+  padding: 13px 0;
+  font-size: 16px;
+}
+.privacidade-centro {
+  text-align: center;
+}
+.privacidade-centro p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 420px;
 }

@@ -58,9 +58,9 @@ export default function Login() {
 
       <div className="auth-form">
         <div className="auth-card">
-          <Logo size={40} />
+          <Logo size={52} />
           <h1>Entrar</h1>
-          <p className="muted" style={{ marginBottom: 22, fontSize: 14 }}>
+          <p className="muted" style={{ marginBottom: 26, fontSize: 15.5 }}>
             Entre com seu e-mail e senha.
           </p>
 

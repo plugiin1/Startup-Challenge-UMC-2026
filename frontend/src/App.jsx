@@ -23,7 +23,7 @@ const MENU = [
   { path: '/estoque', nome: 'Estoque', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/relatorios', nome: 'Dashboard', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/usuarios', nome: 'Usuários', perfis: ['GERENTE'] },
-  { path: '/privacidade', nome: 'Dados e privacidade', perfis: ['GERENTE'] },
+  { path: '/privacidade', nome: 'Dados', perfis: ['GERENTE'] },
   { path: '/registros', nome: 'Logs', perfis: ['GERENTE'] },
   { path: '/perfil', nome: 'Meu perfil', perfis: ['GERENTE', 'CAIXA'] },
 ]

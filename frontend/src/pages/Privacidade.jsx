@@ -100,37 +100,39 @@ export default function Privacidade() {
       {aviso && <p className="form-msg-ok" style={{ marginBottom: 16 }}>{aviso}</p>}
 
       <div className="grid grid-2">
-        <motion.section className="glass glass-pad" {...fadeUp}>
-          <div className="card-title">
+        <motion.section className="glass glass-pad privacidade-centro" {...fadeUp}>
+          <div className="card-title" style={{ justifyContent: 'center' }}>
             <span className="ico"><ShieldCheck /></span>
             <h3>Pedido de um cliente</h3>
           </div>
-          <p className="muted" style={{ fontSize: 13, marginBottom: 14 }}>
+          <p className="muted" style={{ fontSize: 13.5, marginBottom: 18 }}>
             Busque pelo nome ou telefone que foi usado na comanda. Com isso você entrega os dados
             dele ou apaga o que identifica a pessoa.
           </p>
 
-          <form className="busca" onSubmit={buscar} style={{ marginBottom: 14 }}>
-            <Search size={16} />
-            <input
-              placeholder="Nome ou telefone do cliente"
-              value={termo}
-              onChange={(e) => setTermo(e.target.value)}
-            />
-            <button className="btn btn-sm btn-primary" disabled={ocupado || termo.trim().length < 3}>
-              Buscar
+          <form className="privacidade-busca" onSubmit={buscar}>
+            <span className="busca">
+              <Search size={18} />
+              <input
+                placeholder="Nome ou telefone do cliente"
+                value={termo}
+                onChange={(e) => setTermo(e.target.value)}
+              />
+            </span>
+            <button className="btn btn-primary btn-lg" disabled={ocupado || termo.trim().length < 3}>
+              <Search size={17} /> Buscar cliente
             </button>
           </form>
 
           {buscou && comandas.length === 0 && (
-            <p className="muted" style={{ fontSize: 13.5 }}>
+            <p className="muted" style={{ fontSize: 13.5, marginTop: 16 }}>
               Nenhuma comanda encontrada com esse nome ou telefone.
             </p>
           )}
 
           {comandas.length > 0 && (
             <>
-              <div className="previa-list" style={{ marginBottom: 14 }}>
+              <div className="previa-list" style={{ margin: '18px 0 14px', textAlign: 'left' }}>
                 {comandas.slice(0, 8).map((c) => (
                   <div className="previa-row" key={c.id}>
                     <span>
@@ -147,7 +149,7 @@ export default function Privacidade() {
                 )}
               </div>
 
-              <div className="row" style={{ gap: 8 }}>
+              <div className="row" style={{ gap: 8, justifyContent: 'center' }}>
                 <button className="btn btn-sm" onClick={exportar} disabled={ocupado}>
                   <Download size={15} /> Entregar os dados
                 </button>
