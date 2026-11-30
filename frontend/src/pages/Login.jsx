@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ArrowRight } from 'lucide-react'
+import { Check, ArrowRight, Clock3, Eye, EyeOff, MapPin } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { Spinner } from '../lib/ui'
 import Logo from '../components/Logo'
@@ -17,6 +17,7 @@ export default function Login() {
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [vendo, setVendo] = useState(false)
 
   const submeter = async (ev, e = email, s = senha) => {
     ev?.preventDefault()
@@ -34,10 +35,10 @@ export default function Login() {
     <div className="auth">
       <aside className="auth-aside">
         <Logo tone="light" size={44} />
-        <h2>O buffet inteiro, num lugar só.</h2>
+        <h2>Sabores, pessoas e histórias, sempre à mesa.</h2>
         <p className="lead">
-          Pesagem, comandas, estoque e caixa conversando entre si, do primeiro prato do
-          almoço ao fechamento do dia.
+          Buffet brasileiro e asiático em Arujá. Enquanto a casa cuida da mesa, este sistema
+          cuida do salão: pesagem, comanda, estoque e caixa do primeiro prato ao fim do dia.
         </p>
         <ul className="feat-list">
           {FEATS.map((f) => (
@@ -49,6 +50,10 @@ export default function Login() {
             </li>
           ))}
         </ul>
+        <div className="auth-casa">
+          <span><Clock3 size={15} /> Segunda a sexta, 11h às 15h</span>
+          <span><MapPin size={15} /> Rua Campos Sales, 26 — Arujá</span>
+        </div>
       </aside>
 
       <div className="auth-form">
@@ -66,7 +71,23 @@ export default function Login() {
             </label>
             <label className="field">
               Senha
-              <input value={senha} onChange={(e) => setSenha(e.target.value)} type="password" required />
+              <span className="campo-senha">
+                <input
+                  value={senha}
+                  onChange={(e) => setSenha(e.target.value)}
+                  type={vendo ? 'text' : 'password'}
+                  required
+                />
+                <button
+                  type="button"
+                  className="olho"
+                  onClick={() => setVendo((v) => !v)}
+                  title={vendo ? 'Esconder senha' : 'Mostrar senha'}
+                  aria-label={vendo ? 'Esconder senha' : 'Mostrar senha'}
+                >
+                  {vendo ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </span>
             </label>
 
             {erro && <p className="form-msg-erro">{erro}</p>}

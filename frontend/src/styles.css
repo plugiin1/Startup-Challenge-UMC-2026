@@ -2022,3 +2022,51 @@ label.field {
   color: var(--ink);
   word-break: break-all;
 }
+
+.campo-senha {
+  position: relative;
+  display: block;
+}
+.campo-senha input {
+  width: 100%;
+  padding-right: 44px;
+}
+.campo-senha .olho {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--faint);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.campo-senha .olho:hover {
+  color: var(--ink-2);
+  background: var(--surface-2);
+}
+
+.auth-casa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(245, 237, 225, 0.22);
+  font-size: 13px;
+  color: rgba(245, 237, 225, 0.75);
+}
+.auth-casa span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.auth-casa svg {
+  opacity: 0.8;
+}
