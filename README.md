@@ -43,7 +43,8 @@ Um sistema só, aberto no navegador do caixa, que acompanha o prato do momento d
 | **Estoque** | Insumos, ficha técnica, entrada e saída, alerta de mínimo |
 | **Caixa** | Abertura, conferência ao vivo e fechamento comparando sistema, gaveta e maquininhas |
 | **Relatórios** | Vendas por dia e ranking dos itens mais vendidos |
-| **Usuários** | O gerente cadastra, ativa e remove os caixas da equipe |
+| **Usuários** | O gerente cadastra, ativa, remove e troca a senha dos caixas da equipe |
+| **Meu perfil** | Cada pessoa vê seus dados de acesso e troca a própria senha |
 
 ## As regras que o sistema garante
 
@@ -94,7 +95,7 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 │   └── requirements.txt
 ├── frontend/
 │   └── src/
-│       ├── pages/             Login, Comandas, Cardapio, Estoque, Caixa, Relatorios, Usuarios
+│       ├── pages/             Login, Comandas, Cardapio, Estoque, Caixa, Relatorios, Usuarios, Perfil
 │       ├── components/Logo.jsx
 │       ├── contexts/AuthContext.jsx
 │       ├── services/api.js
@@ -108,6 +109,8 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 | :-- | :-- |
 | **Gerente** | Tudo, mais Cardápio e Usuários |
 | **Caixa** | Comandas, Estoque, Caixa e Relatórios |
+
+Os dois veem **Meu perfil**, onde trocam a própria senha.
 
 ---
 
@@ -127,7 +130,7 @@ uvicorn app.main:app --reload
 
 API em `http://localhost:8000`, documentação interativa em `http://localhost:8000/docs`.
 
-O `seed.py` cria as tabelas e popula com o cardápio e o estoque da casa. Para recriar tudo do zero, `python seed.py --reset`.
+O `seed.py` cria as tabelas e popula com o cardápio e o estoque da casa. Para recriar tudo do zero, `python seed.py --reset`. Anote as senhas que ele imprime no fim, elas não aparecem de novo.
 
 ### Frontend
 
@@ -150,6 +153,8 @@ Aplicação em `http://localhost:5173`.
 | `JWT_SECRET` | Chave dos tokens. Gere com `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | Duração da sessão. `720` cobre o turno inteiro |
 | `CORS_ORIGINS` | Origens liberadas, separadas por vírgula |
+| `SEED_GERENTE_SENHA` | Opcional. Senha do gerente criado pelo `seed.py` |
+| `SEED_CAIXA_SENHA` | Opcional. Senha do caixa criado pelo `seed.py` |
 
 **`frontend/.env.local`**
 
@@ -157,7 +162,9 @@ Aplicação em `http://localhost:5173`.
 | :-- | :-- |
 | `VITE_API_URL` | Endereço da API |
 
-> ⚠️ O `seed.py` cria dois usuários de demonstração com senhas conhecidas, visíveis no próprio arquivo. **Troque as duas antes de rodar no restaurante.**
+> 🔑 **Senhas.** O `seed.py` cria um gerente e um caixa. Se `SEED_GERENTE_SENHA` e `SEED_CAIXA_SENHA` não estiverem definidas, ele sorteia uma senha para cada um e mostra as duas no terminal, uma única vez. Nenhuma senha fica escrita no repositório.
+>
+> Depois de instalado, cada pessoa troca a própria senha em **Meu perfil**, e o gerente troca a de qualquer um em **Usuários → Senha**.
 
 ---
 
@@ -211,6 +218,8 @@ A partir daí, cada `git push` na `main` publica os dois automaticamente.
 | :-- | :-- | :-- |
 | `POST` | `/auth/login` | público |
 | `GET` `POST` `PATCH` `DELETE` | `/auth/usuarios` | gerente |
+| `PATCH` | `/auth/usuarios/{id}/senha` | gerente |
+| `PATCH` | `/auth/me/senha` | autenticado |
 | `GET` | `/produtos` | autenticado |
 | `POST` `PUT` `DELETE` | `/produtos` | gerente |
 | `GET` | `/produtos/{id}/previa-ativacao` | gerente, caixa |

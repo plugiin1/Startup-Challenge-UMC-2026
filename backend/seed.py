@@ -1,3 +1,5 @@
+import os
+import secrets
 import sys
 
 from app.core.security import hash_senha
@@ -5,9 +7,15 @@ from app.database import Base, SessionLocal, engine
 from app.models import Categoria, Configuracao, FichaTecnica, Insumo, Produto, Usuario
 
 USUARIOS = [
-    ("Gerente", "gerente@restaurante.com", "gerente123", "GERENTE"),
-    ("Caixa", "caixa@restaurante.com", "caixa123", "CAIXA"),
+    ("Gerente", "gerente@restaurante.com", "SEED_GERENTE_SENHA", "GERENTE"),
+    ("Caixa", "caixa@restaurante.com", "SEED_CAIXA_SENHA", "CAIXA"),
 ]
+
+def senha_de(variavel: str) -> tuple[str, bool]:
+    definida = os.environ.get(variavel, "").strip()
+    if len(definida) >= 6:
+        return definida, False
+    return secrets.token_urlsafe(9), True
 
 CATEGORIAS = ["Buffet", "Marmitex", "Bebidas"]
 
@@ -69,7 +77,10 @@ def main() -> None:
         if db.get(Configuracao, 1) is None:
             db.add(Configuracao(id=1, nome_restaurante="Restaurante"))
 
-        for nome, email, senha, perfil in USUARIOS:
+        senhas = {}
+        for nome, email, variavel, perfil in USUARIOS:
+            senha, gerada = senha_de(variavel)
+            senhas[email] = (senha, gerada, variavel)
             db.add(Usuario(nome=nome, email=email, senha_hash=hash_senha(senha), perfil=perfil))
 
         categorias = {nome: Categoria(nome=nome) for nome in CATEGORIAS}
@@ -108,8 +119,16 @@ def main() -> None:
 
         db.commit()
         print("Dados reais criados.")
-        for _, email, senha, perfil in USUARIOS:
-            print(f"  {perfil:<8} {email}  senha: {senha}")
+        print()
+        for _, email, _, perfil in USUARIOS:
+            senha, gerada, variavel = senhas[email]
+            origem = "gerada agora, anote" if gerada else f"definida em {variavel}"
+            print(f"  {perfil:<8} {email}")
+            print(f"  {'':<8} senha: {senha}   ({origem})")
+        if any(v[1] for v in senhas.values()):
+            print()
+            print("  Estas senhas nao sao mostradas de novo. Para escolher as suas,")
+            print("  defina SEED_GERENTE_SENHA e SEED_CAIXA_SENHA antes de rodar o seed.")
     finally:
         db.close()
 

@@ -1,4 +1,12 @@
-from app.schemas.auth import LoginIn, PerfilNovo, TokenOut, UsuarioIn, UsuarioOut
+from app.schemas.auth import (
+    LoginIn,
+    MinhaSenhaIn,
+    PerfilNovo,
+    SenhaIn,
+    TokenOut,
+    UsuarioIn,
+    UsuarioOut,
+)
 from app.schemas.config import ConfigIn, ConfigOut
 from app.schemas.relatorios import ProdutoVendidoOut, RelatorioVendasOut, VendaDiaOut
 from app.schemas.caixa import (
@@ -55,6 +63,7 @@ __all__ = [
     "ItemComandaIn",
     "ItemComandaOut",
     "LoginIn",
+    "MinhaSenhaIn",
     "MovEstoqueOut",
     "PagamentoIn",
     "PagamentoOut",
@@ -64,6 +73,7 @@ __all__ = [
     "ProdutoIn",
     "ProdutoOut",
     "RelatorioCaixaOut",
+    "SenhaIn",
     "StatusCozinhaIn",
     "TokenOut",
     "UsuarioIn",

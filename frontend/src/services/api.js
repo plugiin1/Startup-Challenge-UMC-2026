@@ -46,6 +46,9 @@ export const api = {
   criarUsuario: (dados) => request('/auth/usuarios', { method: 'POST', body: dados }),
   alternarUsuario: (id) => request(`/auth/usuarios/${id}`, { method: 'PATCH' }),
   removerUsuario: (id) => request(`/auth/usuarios/${id}`, { method: 'DELETE' }),
+  trocarSenha: (id, senha) => request(`/auth/usuarios/${id}/senha`, { method: 'PATCH', body: { senha } }),
+  trocarMinhaSenha: (senha_atual, senha) =>
+    request('/auth/me/senha', { method: 'PATCH', body: { senha_atual, senha } }),
 
   produtos: () => request('/produtos'),
   produtosTodos: () => request('/produtos?apenas_ativos=false'),

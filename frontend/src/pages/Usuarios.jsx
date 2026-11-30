@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { UserPlus, Power, Trash2 } from 'lucide-react'
+import { UserPlus, Power, Trash2, KeyRound } from 'lucide-react'
 import { api } from '../services/api'
 import { Modal, Spinner } from '../lib/ui'
 
@@ -12,6 +12,10 @@ export default function Usuarios() {
   const [novo, setNovo] = useState(false)
   const [form, setForm] = useState(VAZIO)
   const [salvando, setSalvando] = useState(false)
+  const [trocando, setTrocando] = useState(null)
+  const [senhaNova, setSenhaNova] = useState('')
+  const [senhaRepetida, setSenhaRepetida] = useState('')
+  const [aviso, setAviso] = useState('')
 
   const carregar = () => api.usuarios().then(setLista).catch((e) => setErro(e.message))
   useEffect(() => {
@@ -42,6 +46,28 @@ export default function Usuarios() {
     }
   }
 
+  const abrirTroca = (u) => {
+    setSenhaNova('')
+    setSenhaRepetida('')
+    setErro('')
+    setAviso('')
+    setTrocando(u)
+  }
+
+  const salvarSenha = async () => {
+    setSalvando(true)
+    setErro('')
+    try {
+      await api.trocarSenha(trocando.id, senhaNova)
+      setAviso(`Senha de ${trocando.nome} trocada. Avise a pessoa antes do próximo turno.`)
+      setTrocando(null)
+    } catch (err) {
+      setErro(err.message)
+    } finally {
+      setSalvando(false)
+    }
+  }
+
   const excluir = async (u) => {
     const ok = window.confirm(
       `Excluir ${u.nome} de vez?
@@ -67,6 +93,7 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
       </div>
 
       {erro && <p className="form-msg-erro" style={{ marginBottom: 16 }}>{erro}</p>}
+      {aviso && <p className="form-msg-ok" style={{ marginBottom: 16 }}>{aviso}</p>}
 
       <div className="row spread" style={{ marginBottom: 16 }}>
         <span className="muted">{lista.length} usuários</span>
@@ -106,16 +133,21 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
                     )}
                   </td>
                   <td className="num">
-                    {u.perfil !== 'GERENTE' && (
-                      <div className="row" style={{ justifyContent: 'flex-end', gap: 6 }}>
-                        <button className="btn btn-sm btn-ghost" onClick={() => alternar(u.id)}>
-                          <Power size={14} /> {u.ativo ? 'Desativar' : 'Ativar'}
-                        </button>
-                        <button className="btn btn-sm btn-ghost danger" title="Excluir usuário" onClick={() => excluir(u)}>
-                          <Trash2 size={14} />
-                        </button>
-                      </div>
-                    )}
+                    <div className="row" style={{ justifyContent: 'flex-end', gap: 6 }}>
+                      <button className="btn btn-sm btn-ghost" title="Trocar senha" onClick={() => abrirTroca(u)}>
+                        <KeyRound size={14} /> Senha
+                      </button>
+                      {u.perfil !== 'GERENTE' && (
+                        <>
+                          <button className="btn btn-sm btn-ghost" onClick={() => alternar(u.id)}>
+                            <Power size={14} /> {u.ativo ? 'Desativar' : 'Ativar'}
+                          </button>
+                          <button className="btn btn-sm btn-ghost danger" title="Excluir usuário" onClick={() => excluir(u)}>
+                            <Trash2 size={14} />
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -126,6 +158,32 @@ O histórico de vendas e de caixa continua salvo, mas sem o nome dele. Essa aç�
           </table>
         </div>
       </section>
+
+      <Modal
+        open={!!trocando}
+        onClose={() => !salvando && setTrocando(null)}
+        title="Trocar senha"
+        subtitle={trocando ? `${trocando.nome} · ${trocando.email}` : ''}
+      >
+        <div className="stack">
+          <label className="field">Nova senha (mínimo 6)<input type="password" value={senhaNova} onChange={(e) => setSenhaNova(e.target.value)} autoFocus /></label>
+          <label className="field">Repita a nova senha<input type="password" value={senhaRepetida} onChange={(e) => setSenhaRepetida(e.target.value)} /></label>
+          {senhaRepetida.length > 0 && senhaNova !== senhaRepetida && (
+            <p className="form-msg-erro">As duas senhas não são iguais.</p>
+          )}
+          <p className="muted" style={{ fontSize: 12.5 }}>
+            Quem já estiver logado continua no sistema até a sessão vencer. A senha nova vale no próximo login.
+          </p>
+          {erro && <p className="form-msg-erro">{erro}</p>}
+          <button
+            className="btn btn-primary btn-block"
+            onClick={salvarSenha}
+            disabled={salvando || senhaNova.length < 6 || senhaNova !== senhaRepetida}
+          >
+            {salvando ? <Spinner /> : 'Salvar nova senha'}
+          </button>
+        </div>
+      </Modal>
 
       <Modal open={novo} onClose={() => !salvando && setNovo(false)} title="Novo usuário" subtitle="Gerentes não podem ser criados por aqui.">
         <div className="stack">

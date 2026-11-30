@@ -6,7 +6,7 @@ from app.core.deps import exigir_perfil, usuario_atual
 from app.core.security import criar_token, hash_senha, verificar_senha
 from app.database import get_db
 from app.models import Caixa, Comanda, MovEstoque, Usuario
-from app.schemas import TokenOut, UsuarioIn, UsuarioOut
+from app.schemas import MinhaSenhaIn, SenhaIn, TokenOut, UsuarioIn, UsuarioOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -29,6 +29,22 @@ def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
 
 @router.get("/me", response_model=UsuarioOut)
 def me(usuario: Usuario = Depends(usuario_atual)) -> Usuario:
+    return usuario
+
+@router.patch("/me/senha", response_model=UsuarioOut)
+def trocar_minha_senha(
+    dados: MinhaSenhaIn,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(usuario_atual),
+) -> Usuario:
+    if not verificar_senha(dados.senha_atual, usuario.senha_hash):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "A senha atual esta errada")
+    if dados.senha == dados.senha_atual:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "A senha nova precisa ser diferente da atual")
+
+    usuario.senha_hash = hash_senha(dados.senha)
+    db.commit()
+    db.refresh(usuario)
     return usuario
 
 @router.get("/usuarios", response_model=list[UsuarioOut])
@@ -71,6 +87,22 @@ def alternar_usuario(
     if alvo.id == gerente.id:
         raise HTTPException(status.HTTP_409_CONFLICT, "Voce nao pode desativar a si mesmo")
     alvo.ativo = not alvo.ativo
+    db.commit()
+    db.refresh(alvo)
+    return alvo
+
+@router.patch("/usuarios/{usuario_id}/senha", response_model=UsuarioOut)
+def trocar_senha(
+    usuario_id: int,
+    dados: SenhaIn,
+    db: Session = Depends(get_db),
+    _: Usuario = Depends(exigir_perfil("GERENTE")),
+) -> Usuario:
+    alvo = db.get(Usuario, usuario_id)
+    if alvo is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Usuario nao encontrado")
+
+    alvo.senha_hash = hash_senha(dados.senha)
     db.commit()
     db.refresh(alvo)
     return alvo

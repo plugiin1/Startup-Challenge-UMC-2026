@@ -1941,3 +1941,84 @@ label.field {
   line-height: 1.35;
   max-width: 190px;
 }
+
+.form-msg-ok {
+  color: var(--green);
+  font-size: 13.5px;
+  background: var(--green-soft);
+  border: 1px solid #cfe3d9;
+  border-radius: 9px;
+  padding: 10px 13px;
+}
+
+.nav-eu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 4px 6px 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.nav-eu:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+.perfil-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.perfil-topo h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+.perfil-avatar {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.perfil-dados {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.perfil-dados li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.perfil-dados li:last-child {
+  border-bottom: none;
+}
+.perfil-dados svg {
+  color: var(--faint);
+  flex-shrink: 0;
+}
+.perfil-dados span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.perfil-dados b {
+  margin-left: auto;
+  text-align: right;
+  color: var(--ink);
+  word-break: break-all;
+}

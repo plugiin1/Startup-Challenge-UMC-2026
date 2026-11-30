@@ -15,6 +15,13 @@ class UsuarioIn(BaseModel):
     senha: str = Field(min_length=6, max_length=72)
     perfil: PerfilNovo
 
+class SenhaIn(BaseModel):
+    senha: str = Field(min_length=6, max_length=72)
+
+class MinhaSenhaIn(BaseModel):
+    senha_atual: str = Field(min_length=1, max_length=72)
+    senha: str = Field(min_length=6, max_length=72)
+
 class UsuarioOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

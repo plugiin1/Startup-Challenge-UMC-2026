@@ -9,6 +9,7 @@ import Cardapio from './pages/Cardapio'
 import Comandas from './pages/Comandas'
 import Estoque from './pages/Estoque'
 import Login from './pages/Login'
+import Perfil from './pages/Perfil'
 import Relatorios from './pages/Relatorios'
 import Usuarios from './pages/Usuarios'
 import { Spinner } from './lib/ui'
@@ -20,6 +21,7 @@ const MENU = [
   { path: '/relatorios', nome: 'Relatórios', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/cardapio', nome: 'Cardápio', perfis: ['GERENTE'] },
   { path: '/usuarios', nome: 'Usuários', perfis: ['GERENTE'] },
+  { path: '/perfil', nome: 'Meu perfil', perfis: ['GERENTE', 'CAIXA'] },
 ]
 
 const PERFIL_COR = {
@@ -79,13 +81,15 @@ function TopNav() {
             </AnimatePresence>
           </div>
 
-          <div className="meta">
-            <b>{usuario.nome}</b>
-            <span>{usuario.perfil}</span>
-          </div>
-          <div className="avatar" style={{ background: PERFIL_COR[usuario.perfil] }}>
-            {inicial}
-          </div>
+          <NavLink to="/perfil" className="nav-eu" title="Meu perfil">
+            <div className="meta">
+              <b>{usuario.nome}</b>
+              <span>{usuario.perfil}</span>
+            </div>
+            <div className="avatar" style={{ background: PERFIL_COR[usuario.perfil] }}>
+              {inicial}
+            </div>
+          </NavLink>
           <button className="logout" onClick={sair} title="Sair">
             <LogOut size={18} />
           </button>
@@ -120,6 +124,7 @@ function Rotas() {
           <Route path="/relatorios" element={<Relatorios />} />
           <Route path="/cardapio" element={<Cardapio />} />
           <Route path="/usuarios" element={<Usuarios />} />
+          <Route path="/perfil" element={<Perfil />} />
           <Route path="*" element={<Navigate to={inicial} replace />} />
         </Routes>
       </main>
