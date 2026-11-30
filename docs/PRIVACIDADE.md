@@ -125,7 +125,7 @@ A LGPD não se cumpre só com software. Estes pontos são decisão e documento, 
 2. **Canal de atendimento ao titular.** Divulgar como o cliente pede seus dados: o WhatsApp do restaurante já serve, desde que esteja escrito em algum lugar visível.
 3. **Aviso de privacidade ao público.** Um cartaz no caixa ou um texto no perfil do Instagram dizendo quais dados são coletados e por quê.
 4. **Aceite dos DPAs** do Supabase, Render e Vercel.
-5. **Plano de resposta a incidente (art. 48).** Em caso de vazamento, comunicar a ANPD e os titulares em prazo razoável. Vale ter escrito quem avisa quem.
+5. **Plano de resposta a incidente (art. 48).** O procedimento está escrito em [SECURITY.md](SECURITY.md). Falta o restaurante definir quem executa cada passo e avisar quem.
 6. **Termo de confidencialidade da equipe.** Quem opera o caixa tem acesso a nome e telefone de cliente.
 7. **Revisão do prazo de 90 dias** junto à contabilidade do restaurante.
 

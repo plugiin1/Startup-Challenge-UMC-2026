@@ -273,6 +273,8 @@ A lista completa, com os corpos de requisição, fica em **[/docs](https://resta
 
 Tratamento de dados pessoais e direitos do titular: **[PRIVACIDADE.md](PRIVACIDADE.md)**
 
+Relatar uma falha de segurança: **[SECURITY.md](SECURITY.md)**
+
 Feito para a **Casa Gohan** · Startup Challenge UMC 2026
 
 </div>
