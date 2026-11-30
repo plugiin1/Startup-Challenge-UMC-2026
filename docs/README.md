@@ -46,6 +46,8 @@ Um sistema só, aberto no navegador do caixa, que acompanha o prato do momento d
 | **Caixa** | Abertura, conferência ao vivo e fechamento comparando sistema, gaveta e maquininhas |
 | **Relatórios** | Vendas por dia e ranking dos itens mais vendidos |
 | **Usuários** | O gerente cadastra, ativa, remove e troca a senha dos caixas da equipe |
+| **Registros** | O gerente vê quem fez o quê e quando, nas operações sensíveis |
+| **Dados e privacidade** | Atende aos pedidos de acesso e exclusão dos clientes, conforme a LGPD |
 | **Meu perfil** | Cada pessoa vê seus dados de acesso e troca a própria senha |
 
 ## As regras que o sistema garante
@@ -67,6 +69,10 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 **Buffet por quilo e marmitex não saem do cardápio.** São itens fixos: dá para mudar o preço na promoção, mas não dá para desativar nem excluir, nem pela tela nem pela API.
 
 **Servidor público paga 20% a menos no prato.** O desconto incide só sobre o item por quilo. Bebidas seguem no valor cheio, e o total já sai descontado para o caixa, para a gaveta e para o relatório.
+
+**Dado de cliente tem prazo de validade.** Nome e telefone de comandas encerradas são apagados sozinhos depois de 90 dias. A venda continua nos relatórios, sem identificar ninguém.
+
+**Toda operação sensível fica registrada.** Entradas no sistema, troca de senha, mudança de preço, movimento de estoque, comanda cancelada, caixa aberto e fechado: tudo com autor, data e detalhe, visível só para o gerente.
 
 **O caixa fecha com três números na mesa.** O que o sistema registrou, o que foi contado na gaveta e o que a maquininha reporta, com a diferença calculada.
 
@@ -94,14 +100,18 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 │   │   ├── routers/           auth, produtos, comandas, estoque, caixa, relatorios
 │   │   └── services/          baixa de estoque e conciliação de caixa
 │   ├── seed.py                cria as tabelas e os dados da casa
+│   ├── tests/                 regras principais, em SQLite
 │   └── requirements.txt
 ├── frontend/
 │   └── src/
-│       ├── pages/             Login, Comandas, Cardapio, Estoque, Caixa, Relatorios, Usuarios, Perfil
+│       ├── pages/             Login, Comandas, Cardapio, Estoque, Caixa, Relatorios,
+│       │                      Usuarios, Registros, Privacidade, Perfil
 │       ├── components/Logo.jsx
 │       ├── contexts/AuthContext.jsx
 │       ├── services/api.js
 │       └── styles.css         tema da casa em variáveis CSS
+├── supabase/migracoes.sql     ajustes de banco em instalacao que ja existe
+├── docs/                      README, notas de versao e privacidade
 └── render.yaml                blueprint do backend
 ```
 
@@ -169,6 +179,7 @@ O mesmo comando roda no GitHub Actions a cada push na `main` e em cada pull requ
 | `CORS_ORIGINS` | Origens liberadas, separadas por vírgula |
 | `SEED_GERENTE_SENHA` | Opcional. Senha do gerente criado pelo `seed.py` |
 | `SEED_CAIXA_SENHA` | Opcional. Senha do caixa criado pelo `seed.py` |
+| `RETENCAO_CLIENTE_DIAS` | Dias até apagar nome e telefone de comandas encerradas. Padrão `90` |
 
 **`frontend/.env.local`**
 
@@ -196,7 +207,7 @@ O mesmo comando roda no GitHub Actions a cada push na `main` e em cada pull requ
    ```
 
    Troque `[YOUR-PASSWORD]` pela senha de verdade — **sem os colchetes**. Use o pooler, não a conexão direta: o plano grátis tem poucas conexões.
-3. As tabelas são criadas pelo `seed.py`, não por SQL manual.
+3. As tabelas são criadas pelo `seed.py`, não por SQL manual. Em banco que já existe, rode `supabase/migracoes.sql` antes de publicar uma versão nova.
 
 > O backend fala direto com o Postgres por SQLAlchemy. Não usamos Supabase Auth nem a Data API, então pode deixar as duas desligadas.
 
@@ -245,12 +256,16 @@ A partir daí, cada `git push` na `main` publica os dois automaticamente.
 | `POST` | `/caixa/abrir` · `/caixa/fechar` | gerente, caixa |
 | `GET` | `/caixa/relatorio` | gerente, caixa |
 | `GET` | `/relatorios/vendas` · `/relatorios/produtos` | gerente, caixa |
+| `GET` | `/logs` | gerente |
+| `GET` `POST` | `/privacidade/clientes` · `/privacidade/retencao` | gerente |
 
 A lista completa, com os corpos de requisição, fica em **[/docs](https://restaurante-api-v557.onrender.com/docs)**.
 
 ---
 
 <div align="center">
+
+Tratamento de dados pessoais e direitos do titular: **[PRIVACIDADE.md](PRIVACIDADE.md)**
 
 Feito para a **Casa Gohan** · Startup Challenge UMC 2026
 

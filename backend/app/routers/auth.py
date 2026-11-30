@@ -6,6 +6,7 @@ from app.core.deps import exigir_perfil, usuario_atual
 from app.core.security import criar_token, hash_senha, verificar_senha
 from app.database import get_db
 from app.models import Caixa, Comanda, MovEstoque, Usuario
+from app.services import log_service
 from app.schemas import MinhaSenhaIn, SenhaIn, TokenOut, UsuarioIn, UsuarioOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -13,6 +14,8 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 def _autenticar(db: Session, email: str, senha: str) -> Usuario:
     usuario = db.query(Usuario).filter(Usuario.email == email.lower()).first()
     if usuario is None or not usuario.ativo or not verificar_senha(senha, usuario.senha_hash):
+        log_service.registrar(db, usuario, "LOGIN_FALHOU", "usuario", None, f"tentativa com {email.lower()}")
+        db.commit()
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="E-mail ou senha invalidos",
@@ -22,6 +25,8 @@ def _autenticar(db: Session, email: str, senha: str) -> Usuario:
 @router.post("/login", response_model=TokenOut)
 def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)) -> TokenOut:
     usuario = _autenticar(db, form.username, form.password)
+    log_service.registrar(db, usuario, "LOGIN", "usuario", usuario.id)
+    db.commit()
     return TokenOut(
         access_token=criar_token(usuario.id, usuario.perfil),
         usuario=UsuarioOut.model_validate(usuario),
@@ -43,6 +48,7 @@ def trocar_minha_senha(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "A senha nova precisa ser diferente da atual")
 
     usuario.senha_hash = hash_senha(dados.senha)
+    log_service.registrar(db, usuario, "SENHA_TROCADA", "usuario", usuario.id, "trocou a propria senha")
     db.commit()
     db.refresh(usuario)
     return usuario
@@ -71,6 +77,8 @@ def criar_usuario(
         perfil=dados.perfil,
     )
     db.add(usuario)
+    db.flush()
+    log_service.registrar(db, _, "USUARIO_CRIADO", "usuario", usuario.id, f"{usuario.email} como {usuario.perfil}")
     db.commit()
     db.refresh(usuario)
     return usuario
@@ -87,6 +95,10 @@ def alternar_usuario(
     if alvo.id == gerente.id:
         raise HTTPException(status.HTTP_409_CONFLICT, "Voce nao pode desativar a si mesmo")
     alvo.ativo = not alvo.ativo
+    log_service.registrar(
+        db, gerente, "USUARIO_ALTERADO", "usuario", alvo.id,
+        f"{alvo.email} {'ativado' if alvo.ativo else 'desativado'}",
+    )
     db.commit()
     db.refresh(alvo)
     return alvo
@@ -103,6 +115,7 @@ def trocar_senha(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Usuario nao encontrado")
 
     alvo.senha_hash = hash_senha(dados.senha)
+    log_service.registrar(db, _, "SENHA_TROCADA", "usuario", alvo.id, f"senha de {alvo.email} trocada pelo gerente")
     db.commit()
     db.refresh(alvo)
     return alvo
@@ -128,5 +141,6 @@ def excluir_usuario(
     db.query(MovEstoque).filter(MovEstoque.usuario_id == usuario_id).update(
         {MovEstoque.usuario_id: None}, synchronize_session=False
     )
+    log_service.registrar(db, gerente, "USUARIO_EXCLUIDO", "usuario", alvo.id, alvo.email)
     db.delete(alvo)
     db.commit()

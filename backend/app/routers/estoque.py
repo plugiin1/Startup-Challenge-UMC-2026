@@ -12,7 +12,7 @@ from app.schemas import (
     InsumoOut,
     MovEstoqueOut,
 )
-from app.services import estoque_service
+from app.services import estoque_service, log_service
 
 router = APIRouter(prefix="/estoque", tags=["estoque"])
 
@@ -87,6 +87,7 @@ def excluir_insumo(
     if insumo is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Insumo nao encontrado")
 
+    log_service.registrar(db, _, "INSUMO_EXCLUIDO", "insumo", insumo.id, insumo.nome)
     db.query(FichaTecnica).filter(FichaTecnica.insumo_id == insumo_id).delete()
     db.query(MovEstoque).filter(MovEstoque.insumo_id == insumo_id).delete()
     db.delete(insumo)
@@ -140,6 +141,10 @@ def registrar_movimento(
         usuario_id=usuario.id,
     )
     db.add(movimento)
+    log_service.registrar(
+        db, usuario, "ESTOQUE_MOVIMENTADO", "insumo", insumo.id,
+        f"{dados.tipo} de {dados.qtd:g} {insumo.unidade} em {insumo.nome}, saldo {novo_total:g}",
+    )
     db.commit()
     db.refresh(movimento)
     return movimento

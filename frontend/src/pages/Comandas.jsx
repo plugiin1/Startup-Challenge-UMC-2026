@@ -405,6 +405,11 @@ export default function Comandas() {
         </form>
       </div>
 
+      <p className="aviso-dados">
+        O nome serve para chamar o cliente e identificar a comanda, e o telefone só é pedido quando
+        duas pessoas têm o mesmo nome. Os dois são apagados 90 dias depois do fechamento.
+      </p>
+
       {erro && <p className="form-msg-erro" style={{ marginBottom: 16 }}>{erro}</p>}
 
       <div className="pos-grid">

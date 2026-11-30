@@ -10,6 +10,8 @@ import Comandas from './pages/Comandas'
 import Estoque from './pages/Estoque'
 import Login from './pages/Login'
 import Perfil from './pages/Perfil'
+import Privacidade from './pages/Privacidade'
+import Registros from './pages/Registros'
 import Relatorios from './pages/Relatorios'
 import Usuarios from './pages/Usuarios'
 import { Spinner } from './lib/ui'
@@ -21,6 +23,8 @@ const MENU = [
   { path: '/relatorios', nome: 'Relatórios', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/cardapio', nome: 'Cardápio', perfis: ['GERENTE'] },
   { path: '/usuarios', nome: 'Usuários', perfis: ['GERENTE'] },
+  { path: '/registros', nome: 'Registros', perfis: ['GERENTE'] },
+  { path: '/privacidade', nome: 'Dados e privacidade', perfis: ['GERENTE'] },
   { path: '/perfil', nome: 'Meu perfil', perfis: ['GERENTE', 'CAIXA'] },
 ]
 
@@ -124,6 +128,8 @@ function Rotas() {
           <Route path="/relatorios" element={<Relatorios />} />
           <Route path="/cardapio" element={<Cardapio />} />
           <Route path="/usuarios" element={<Usuarios />} />
+          <Route path="/registros" element={<Registros />} />
+          <Route path="/privacidade" element={<Privacidade />} />
           <Route path="/perfil" element={<Perfil />} />
           <Route path="*" element={<Navigate to={inicial} replace />} />
         </Routes>

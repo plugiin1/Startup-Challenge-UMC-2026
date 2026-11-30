@@ -15,7 +15,7 @@ from app.schemas import (
     ItemComandaIn,
     ItemComandaOut,
 )
-from app.services import caixa_service, estoque_service
+from app.services import caixa_service, estoque_service, log_service
 
 router = APIRouter(prefix="/comandas", tags=["comandas"])
 
@@ -152,6 +152,7 @@ def cancelar_comanda(
         estoque_service.estornar_insumos_do_item(db, item, usuario.id)
     comanda.status = "CANCELADA"
     comanda.fechada_em = datetime.now(UTC)
+    log_service.registrar(db, usuario, "COMANDA_CANCELADA", "comanda", comanda.id)
     db.commit()
 
 @router.post("/{comanda_id}/fechar", response_model=ComandaOut)
@@ -159,7 +160,7 @@ def fechar_comanda(
     comanda_id: int,
     dados: FecharComandaIn,
     db: Session = Depends(get_db),
-    _: Usuario = Depends(exigir_perfil("CAIXA")),
+    usuario: Usuario = Depends(exigir_perfil("CAIXA")),
 ) -> Comanda:
     comanda = _buscar_comanda(db, comanda_id)
     if comanda.status != "ABERTA":
@@ -196,6 +197,10 @@ def fechar_comanda(
 
     comanda.status = "FECHADA"
     comanda.fechada_em = datetime.now(UTC)
+    log_service.registrar(
+        db, usuario, "COMANDA_FECHADA", "comanda", comanda.id,
+        f"total {total_devido:.2f}" + (" com desconto de servidor publico" if dados.servidor_publico else ""),
+    )
     db.commit()
     db.refresh(comanda)
     return comanda

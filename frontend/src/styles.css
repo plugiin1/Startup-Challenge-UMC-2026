@@ -2070,3 +2070,20 @@ label.field {
 .auth-casa svg {
   opacity: 0.8;
 }
+
+.aviso-dados {
+  margin: 14px 0 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  max-width: 760px;
+}
+
+.busca button {
+  flex-shrink: 0;
+}

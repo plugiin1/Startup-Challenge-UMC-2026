@@ -11,7 +11,7 @@ from app.schemas import (
     ProdutoIn,
     ProdutoOut,
 )
-from app.services import estoque_service
+from app.services import estoque_service, log_service
 from app.services.estoque_service import EstoqueInsuficiente
 
 def _erro_de_estoque(produto, erro: EstoqueInsuficiente) -> HTTPException:
@@ -65,6 +65,7 @@ def criar_produto(
     produto = Produto(**dados.model_dump())
     db.add(produto)
     db.flush()
+    log_service.registrar(db, usuario, "PRODUTO_CRIADO", "produto", produto.id, produto.nome)
     if produto.ativo and produto.baixa_ao_ativar:
         try:
             estoque_service.enviar_ao_buffet(db, produto, usuario.id)
@@ -87,6 +88,7 @@ def atualizar_produto(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Produto nao encontrado")
 
     estava_ativo = produto.ativo
+    preco_antes = produto.preco
     era_essencial = produto.essencial
     vai_ao_buffet = dados.baixa_ao_ativar and dados.ativo and not estava_ativo
 
@@ -105,6 +107,15 @@ def atualizar_produto(
     if vai_ao_buffet:
         estoque_service.enviar_ao_buffet(db, produto, usuario.id)
 
+    mudancas = []
+    if float(preco_antes) != float(produto.preco):
+        mudancas.append(f"preco {preco_antes} para {produto.preco}")
+    if estava_ativo != produto.ativo:
+        mudancas.append("ativado" if produto.ativo else "desativado")
+    log_service.registrar(
+        db, usuario, "PRODUTO_ALTERADO", "produto", produto.id,
+        f"{produto.nome}: {', '.join(mudancas)}" if mudancas else produto.nome,
+    )
     db.commit()
     db.refresh(produto)
     return produto
@@ -136,6 +147,7 @@ def excluir_produto(
             "Este produto ja tem vendas registradas. Desative-o para tira-lo do cardapio sem perder os relatorios.",
         )
 
+    log_service.registrar(db, _, "PRODUTO_EXCLUIDO", "produto", produto.id, produto.nome)
     db.delete(produto)
     db.commit()
 

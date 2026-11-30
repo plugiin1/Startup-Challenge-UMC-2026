@@ -66,6 +66,16 @@ export const api = {
   atualizarInsumo: (id, dados) => request(`/estoque/insumos/${id}`, { method: 'PUT', body: dados }),
   removerInsumo: (id) => request(`/estoque/insumos/${id}`, { method: 'DELETE' }),
 
+  logs: ({ acao = '', dias = 7 } = {}) =>
+    request(`/logs?dias=${dias}${acao ? `&acao=${acao}` : ''}`),
+  buscarCliente: (termo) => request(`/privacidade/clientes?termo=${encodeURIComponent(termo)}`),
+  exportarCliente: (termo) =>
+    request(`/privacidade/clientes/exportar?termo=${encodeURIComponent(termo)}`),
+  anonimizarCliente: (termo) =>
+    request(`/privacidade/clientes/anonimizar?termo=${encodeURIComponent(termo)}`, { method: 'POST' }),
+  retencao: () => request('/privacidade/retencao'),
+  aplicarRetencao: () => request('/privacidade/retencao', { method: 'POST' }),
+
   relatorioVendas: (inicio, fim) => request(`/relatorios/vendas?inicio=${inicio}&fim=${fim}`),
   relatorioProdutos: (inicio, fim, limite = 10) =>
     request(`/relatorios/produtos?inicio=${inicio}&fim=${fim}&limite=${limite}`),

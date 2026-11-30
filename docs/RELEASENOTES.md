@@ -50,6 +50,16 @@ Estas valem no servidor, não só na tela. Não dá para burlar por engano nem c
 | Abrir o caixa **zera o buffet do dia** | Cada dia começa com o cardápio limpo. Bebidas continuam no ar |
 | Buffet por quilo e marmitex **não saem do cardápio** | São itens fixos. O preço muda na promoção, o item não some |
 | Servidor público paga **20% a menos no prato** | O desconto incide só sobre o item por quilo. Bebidas no valor cheio |
+| Dado de cliente **tem prazo** | Nome e telefone somem 90 dias depois, como manda a LGPD |
+| Operação sensível **fica registrada** | Prestação de contas: nada é apagado pela aplicação |
+
+### 🔒 Registros e privacidade
+
+O gerente tem uma tela de **Registros** com quem fez o quê e quando: entradas no sistema e tentativas que falharam, trocas de senha, mudanças de preço, movimentos de estoque, comandas canceladas e caixas abertos e fechados.
+
+A tela **Dados e privacidade** atende aos pedidos previstos na LGPD: busca pelo nome ou telefone, entrega dos dados em arquivo aberto e exclusão do que identifica a pessoa, mantendo a venda nos relatórios por obrigação fiscal.
+
+Nome e telefone de comandas encerradas são apagados sozinhos depois de 90 dias.
 
 ---
 
@@ -66,7 +76,7 @@ A aplicação inteira vestiu a cara da casa: o vermelho da fachada, o creme do s
 - Cada pessoa troca a própria senha em **Meu perfil**, e o gerente troca a de qualquer um em **Usuários**.
 - No plano gratuito do Render, o serviço hiberna depois de 15 minutos parado e o primeiro acesso demora de 30 a 60 segundos. Vale abrir o sistema alguns minutos antes de o restaurante abrir.
 
-O passo a passo completo de instalação e publicação está no [README](README.md).
+O passo a passo completo de instalação e publicação está no [README](README.md), e o tratamento de dados pessoais em [PRIVACIDADE.md](PRIVACIDADE.md).
 
 ---
 

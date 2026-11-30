@@ -7,7 +7,7 @@ from app.core.deps import exigir_perfil
 from app.database import get_db
 from app.models import Caixa, Produto, Usuario
 from app.schemas import AbrirCaixaIn, CaixaOut, FecharCaixaIn, RelatorioCaixaOut
-from app.services import caixa_service
+from app.services import caixa_service, log_service, privacidade_service
 
 router = APIRouter(prefix="/caixa", tags=["caixa"])
 
@@ -32,6 +32,13 @@ def abrir_caixa(
 
     caixa = Caixa(valor_inicial=dados.valor_inicial, usuario_id=usuario.id)
     db.add(caixa)
+    anonimizadas = privacidade_service.aplicar_retencao(db)
+    if anonimizadas:
+        log_service.registrar(
+            db, usuario, "DADOS_ANONIMIZADOS", "retencao", None,
+            f"{anonimizadas} comandas antigas anonimizadas na abertura do caixa",
+        )
+    log_service.registrar(db, usuario, "CAIXA_ABERTO", "caixa", None, f"valor inicial {dados.valor_inicial}")
     db.query(Produto).filter(
         Produto.ativo.is_(True), Produto.baixa_ao_ativar.is_(True)
     ).update({Produto.ativo: False}, synchronize_session=False)
@@ -64,7 +71,7 @@ def relatorio_por_id(
 def fechar_caixa(
     dados: FecharCaixaIn,
     db: Session = Depends(get_db),
-    _: Usuario = Depends(exigir_perfil(*ACESSO)),
+    usuario: Usuario = Depends(exigir_perfil(*ACESSO)),
 ) -> RelatorioCaixaOut:
     caixa = caixa_service.caixa_aberto(db)
     if caixa is None:
@@ -75,6 +82,10 @@ def fechar_caixa(
     caixa.observacao = dados.observacao
     caixa.status = "FECHADO"
     caixa.fechado_em = datetime.now(UTC)
+    log_service.registrar(
+        db, usuario, "CAIXA_FECHADO", "caixa", caixa.id,
+        f"contado {dados.valor_contado}, maquininhas {dados.valor_maquininhas}",
+    )
     db.commit()
     db.refresh(caixa)
 

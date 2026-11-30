@@ -37,10 +37,15 @@ from app.schemas.estoque import (
     PreviaAtivacaoOut,
     PreviaInsumoOut,
 )
+from app.schemas.log import AnonimizacaoOut, ComandaDoClienteOut, LogOut, RetencaoOut
 from app.schemas.produto import CategoriaIn, CategoriaOut, ProdutoIn, ProdutoOut
 
 __all__ = [
     "AbrirCaixaIn",
+    "AnonimizacaoOut",
+    "ComandaDoClienteOut",
+    "LogOut",
+    "RetencaoOut",
     "AbrirComandaIn",
     "CaixaOut",
     "CategoriaIn",
