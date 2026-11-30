@@ -83,7 +83,9 @@ export default function Cardapio() {
   }, [produtos, busca, filtro])
 
   const doBuffet = visiveis.filter((p) => p.baixa_ao_ativar)
-  const paraVenda = visiveis.filter((p) => !p.baixa_ao_ativar)
+  const paraVenda = visiveis
+    .filter((p) => !p.baixa_ao_ativar)
+    .sort((a, b) => Number(b.essencial) - Number(a.essencial))
   const ativos = produtos.filter((p) => p.ativo).length
 
   const limparBuffetAdd = () => {

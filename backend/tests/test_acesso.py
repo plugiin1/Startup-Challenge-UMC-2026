@@ -29,3 +29,33 @@ def test_cada_um_troca_a_propria_senha(cliente, caixa):
         "/auth/login",
         data={"username": "caixa@casagohan.com", "password": "nova-senha-boa"},
     ).status_code == 200
+
+def test_unico_gerente_nao_pode_excluir_a_propria_conta(cliente, gerente):
+    resposta = cliente.delete("/auth/me", headers=gerente)
+
+    assert resposta.status_code == 409
+    assert "unico gerente" in resposta.json()["detail"]
+    assert cliente.get("/auth/me", headers=gerente).status_code == 200
+
+def test_caixa_pode_excluir_a_propria_conta(cliente, caixa):
+    assert cliente.delete("/auth/me", headers=caixa).status_code == 204
+    assert cliente.post(
+        "/auth/login",
+        data={"username": "caixa@casagohan.com", "password": SENHA_CAIXA},
+    ).status_code == 401
+
+def test_gerente_pode_sair_quando_existe_outro(cliente, gerente, sessao):
+    from app.core.security import hash_senha
+    from app.models import Usuario
+
+    sessao.add(
+        Usuario(
+            nome="Outro gerente",
+            email="outro@casagohan.com",
+            senha_hash=hash_senha("outra-senha"),
+            perfil="GERENTE",
+        )
+    )
+    sessao.commit()
+
+    assert cliente.delete("/auth/me", headers=gerente).status_code == 204

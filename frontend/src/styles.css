@@ -528,7 +528,7 @@ label.field {
   grid-template-columns: repeat(3, 1fr);
 }
 .kpis {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
 }
 .row {
   display: flex;
@@ -2220,4 +2220,27 @@ label.field {
   .comanda-nova {
     width: 100%;
   }
+}
+
+.menu-btn {
+  padding: 10px;
+}
+.menu-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.zona-perigo {
+  margin-top: 16px;
+  border: 1px solid #f2c7c3;
+  background: var(--red-soft);
+}
+.zona-perigo h3 {
+  color: var(--red);
+}
+.zona-perigo p {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  margin-bottom: 14px;
 }

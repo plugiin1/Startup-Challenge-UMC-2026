@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { KeyRound, Mail, ShieldCheck, UserRound } from 'lucide-react'
+import { AlertTriangle, KeyRound, Mail, ShieldCheck, Trash2, UserRound } from 'lucide-react'
 import { api } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
-import { fadeUp, Spinner } from '../lib/ui'
+import { fadeUp, Modal, Spinner } from '../lib/ui'
 
 const DESCRICAO = {
   GERENTE: 'Acesso total: cardápio, estoque, caixa, relatórios e equipe.',
@@ -11,13 +11,16 @@ const DESCRICAO = {
 }
 
 export default function Perfil() {
-  const { usuario } = useAuth()
+  const { usuario, sair } = useAuth()
   const [atual, setAtual] = useState('')
   const [nova, setNova] = useState('')
   const [repetida, setRepetida] = useState('')
   const [erro, setErro] = useState('')
   const [aviso, setAviso] = useState('')
   const [salvando, setSalvando] = useState(false)
+  const [excluindo, setExcluindo] = useState(false)
+  const [confirmando, setConfirmando] = useState(false)
+  const [erroExcluir, setErroExcluir] = useState('')
 
   const inicial = usuario.nome?.trim()?.[0]?.toUpperCase() || 'U'
   const iguais = nova === repetida
@@ -38,6 +41,18 @@ export default function Perfil() {
       setErro(err.message)
     } finally {
       setSalvando(false)
+    }
+  }
+
+  const excluirConta = async () => {
+    setExcluindo(true)
+    setErroExcluir('')
+    try {
+      await api.excluirMinhaConta()
+      sair()
+    } catch (err) {
+      setErroExcluir(err.message)
+      setExcluindo(false)
     }
   }
 
@@ -117,6 +132,42 @@ export default function Perfil() {
           </p>
         </motion.section>
       </div>
+
+      <motion.section className="glass glass-pad zona-perigo" {...fadeUp}>
+        <div className="card-title">
+          <span className="ico"><AlertTriangle /></span>
+          <h3>Excluir minha conta</h3>
+        </div>
+        <p>
+          Você perde o acesso na hora e não dá para voltar atrás. As vendas, os caixas e os
+          movimentos de estoque que você registrou continuam guardados, só deixam de ter seu nome.
+        </p>
+        {erroExcluir && <p className="form-msg-erro" style={{ marginBottom: 12 }}>{erroExcluir}</p>}
+        <button className="btn btn-danger" onClick={() => { setErroExcluir(''); setConfirmando(true) }}>
+          <Trash2 size={15} /> Excluir minha conta
+        </button>
+      </motion.section>
+
+      <Modal
+        open={confirmando}
+        onClose={() => !excluindo && setConfirmando(false)}
+        title="Excluir sua conta"
+        subtitle={usuario.email}
+      >
+        <div className="stack">
+          <p style={{ fontSize: 14 }}>
+            Tem certeza? Ao confirmar, você sai do sistema e <b>não consegue mais entrar</b> com
+            este e-mail.
+          </p>
+          {erroExcluir && <p className="form-msg-erro">{erroExcluir}</p>}
+          <button className="btn btn-danger btn-block btn-lg" onClick={excluirConta} disabled={excluindo}>
+            {excluindo ? <Spinner /> : 'Sim, excluir minha conta'}
+          </button>
+          <button className="btn btn-block" onClick={() => setConfirmando(false)} disabled={excluindo}>
+            Não, voltar
+          </button>
+        </div>
+      </Modal>
     </div>
   )
 }

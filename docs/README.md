@@ -48,7 +48,7 @@ Um sistema só, aberto no navegador do caixa, que acompanha o prato do momento d
 | **Usuários** | O gerente cadastra, ativa, remove e troca a senha dos caixas da equipe |
 | **Logs** | O gerente vê quem fez o quê e quando, nas operações sensíveis |
 | **Dados e privacidade** | Atende aos pedidos de acesso e exclusão dos clientes, conforme a LGPD |
-| **Meu perfil** | Cada pessoa vê seus dados de acesso e troca a própria senha |
+| **Meu perfil** | Cada pessoa vê seus dados de acesso, troca a própria senha e pode excluir a própria conta |
 
 ## As regras que o sistema garante
 
@@ -244,7 +244,7 @@ A partir daí, cada `git push` na `main` publica os dois automaticamente.
 | `POST` | `/auth/login` | público |
 | `GET` `POST` `PATCH` `DELETE` | `/auth/usuarios` | gerente |
 | `PATCH` | `/auth/usuarios/{id}/senha` | gerente |
-| `PATCH` | `/auth/me/senha` | autenticado |
+| `PATCH` `DELETE` | `/auth/me/senha` · `/auth/me` | autenticado |
 | `GET` | `/produtos` | autenticado |
 | `POST` `PUT` `DELETE` | `/produtos` | gerente |
 | `GET` | `/produtos/{id}/previa-ativacao` | gerente, caixa |

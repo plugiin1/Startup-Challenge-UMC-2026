@@ -54,9 +54,13 @@ function TopNav() {
 
         <div className="nav-user">
           <div className="menu-wrap">
-            <button className={`menu-btn ${aberto ? 'on' : ''}`} onClick={() => setAberto((v) => !v)}>
-              {aberto ? <X size={18} /> : <Menu size={18} />}
-              <span>{atual?.nome || 'Menu'}</span>
+            <button
+              className={`menu-btn ${aberto ? 'on' : ''}`}
+              onClick={() => setAberto((v) => !v)}
+              title={atual?.nome || 'Menu'}
+              aria-label="Abrir o menu"
+            >
+              {aberto ? <X size={22} /> : <Menu size={22} />}
             </button>
 
             <AnimatePresence>
