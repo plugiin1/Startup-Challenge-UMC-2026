@@ -60,7 +60,7 @@ function TopNav() {
               title={atual?.nome || 'Menu'}
               aria-label="Abrir o menu"
             >
-              {aberto ? <X size={22} /> : <Menu size={22} />}
+              {aberto ? <X size={24} /> : <Menu size={24} />}
             </button>
 
             <AnimatePresence>
