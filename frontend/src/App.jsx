@@ -14,7 +14,7 @@ import Privacidade from './pages/Privacidade'
 import Registros from './pages/Registros'
 import Relatorios from './pages/Relatorios'
 import Usuarios from './pages/Usuarios'
-import { Spinner } from './lib/ui'
+import { Modal, Spinner } from './lib/ui'
 
 const MENU = [
   { path: '/comandas', nome: 'Comandas', perfis: ['GERENTE', 'CAIXA'] },
@@ -100,12 +100,38 @@ function TopNav() {
               {inicial}
             </div>
           </NavLink>
-          <button className="logout" onClick={sair} title="Sair">
+          <button className="logout" onClick={() => sair()} title="Sair">
             <LogOut size={18} />
           </button>
         </div>
       </div>
     </header>
+  )
+}
+
+function AvisoDeInatividade() {
+  const { segundosRestantes, continuar, sair } = useAuth()
+
+  return (
+    <Modal
+      open={segundosRestantes !== null}
+      onClose={continuar}
+      title="Ainda está aí?"
+      subtitle="O sistema está parado há um tempo."
+    >
+      <div className="stack">
+        <p style={{ fontSize: 14.5 }}>
+          Por segurança, sua sessão será encerrada em <b>{segundosRestantes}s</b>. Ninguém deve
+          ficar com o caixa aberto num computador sem uso.
+        </p>
+        <button className="btn btn-primary btn-block btn-lg" onClick={continuar}>
+          Continuar no sistema
+        </button>
+        <button className="btn btn-block" onClick={() => sair()}>
+          Sair agora
+        </button>
+      </div>
+    </Modal>
   )
 }
 
@@ -126,6 +152,7 @@ function Rotas() {
   return (
     <div className="shell">
       <TopNav />
+      <AvisoDeInatividade />
       <main className="content">
         <Routes>
           <Route path="/comandas" element={<Comandas />} />

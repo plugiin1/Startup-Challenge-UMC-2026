@@ -12,7 +12,7 @@ const FEATS = [
 ]
 
 export default function Login() {
-  const { entrar } = useAuth()
+  const { entrar, motivoSaida } = useAuth()
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
@@ -90,6 +90,7 @@ export default function Login() {
               </span>
             </label>
 
+            {!erro && motivoSaida && <p className="form-msg-aviso">{motivoSaida}</p>}
             {erro && <p className="form-msg-erro">{erro}</p>}
 
             <button className="btn btn-primary btn-lg btn-block" disabled={enviando} style={{ marginTop: 4 }}>

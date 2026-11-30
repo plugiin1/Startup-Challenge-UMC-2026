@@ -70,6 +70,10 @@ Estas não são telas, são travas. Valem no backend, não só no navegador.
 
 **Servidor público paga 20% a menos no prato.** O desconto incide só sobre o item por quilo. Bebidas seguem no valor cheio, e o total já sai descontado para o caixa, para a gaveta e para o relatório.
 
+**Senha óbvia não entra.** Mínimo de 8 caracteres, e o sistema recusa as mais usadas do mundo, sequências, caractere repetido, o nome do restaurante e o próprio e-mail.
+
+**O caixa esquecido aberto se tranca sozinho.** Depois de 20 minutos parado, a sessão encerra, com um aviso 1 minuto antes para quem ainda estiver por perto.
+
 **Cinco senhas erradas trancam a conta.** Por 15 minutos, e cada tentativa fica registrada. Trocar a senha também derruba as sessões abertas em outros aparelhos.
 
 **Dado de cliente tem prazo de validade.** Nome e telefone de comandas encerradas são apagados sozinhos depois de 90 dias. A venda continua nos relatórios, sem identificar ninguém.

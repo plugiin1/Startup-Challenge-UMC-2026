@@ -97,6 +97,8 @@ A transferência internacional é permitida pelo art. 33, V, por ser necessária
 Implementado:
 
 - Senha nunca é guardada em texto, só o hash bcrypt, com mínimo de 8 caracteres
+- Senhas óbvias são recusadas: as mais usadas do mundo, sequências, caractere repetido, o nome do restaurante e o próprio e-mail
+- A sessão se encerra sozinha depois de 20 minutos parada, com aviso de 1 minuto antes
 - Proteção contra força bruta: 5 tentativas erradas bloqueiam a conta por 15 minutos
 - Trocar a senha encerra as sessões abertas, inclusive em outros aparelhos
 - Sessão com token assinado e validade de 12 horas

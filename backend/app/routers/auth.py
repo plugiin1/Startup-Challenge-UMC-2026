@@ -5,6 +5,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from app.core.deps import exigir_perfil, usuario_atual
+from app.core.senhas import motivo_de_recusa
 from app.core.security import (
     criar_token,
     gastar_tempo_de_verificacao,
@@ -17,6 +18,14 @@ from app.services import log_service, seguranca_service
 from app.schemas import MinhaSenhaIn, SenhaIn, TokenOut, UsuarioIn, UsuarioOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+def _conferir_senha(senha: str, email: str | None = None) -> None:
+    motivo = motivo_de_recusa(senha, email)
+    if motivo:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            {"code": "SENHA_FRACA", "mensagem": motivo},
+        )
 
 def _autenticar(db: Session, email: str, senha: str) -> Usuario:
     email = email.strip().lower()
@@ -69,6 +78,8 @@ def trocar_minha_senha(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "A senha atual esta errada")
     if dados.senha == dados.senha_atual:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "A senha nova precisa ser diferente da atual")
+
+    _conferir_senha(dados.senha, usuario.email)
 
     usuario.senha_hash = hash_senha(dados.senha)
     usuario.senha_alterada_em = datetime.now(UTC)
@@ -131,6 +142,8 @@ def criar_usuario(
     if db.query(Usuario).filter(Usuario.email == email).first():
         raise HTTPException(status.HTTP_409_CONFLICT, "Ja existe um usuario com este e-mail")
 
+    _conferir_senha(dados.senha, email)
+
     usuario = Usuario(
         nome=dados.nome,
         email=email,
@@ -174,6 +187,8 @@ def trocar_senha(
     alvo = db.get(Usuario, usuario_id)
     if alvo is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Usuario nao encontrado")
+
+    _conferir_senha(dados.senha, alvo.email)
 
     alvo.senha_hash = hash_senha(dados.senha)
     alvo.senha_alterada_em = datetime.now(UTC)

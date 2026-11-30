@@ -2455,3 +2455,13 @@ input:-webkit-autofill:focus {
   display: flex;
   flex-direction: column;
 }
+
+.form-msg-aviso {
+  color: var(--amber);
+  font-size: 13.5px;
+  background: var(--amber-soft);
+  border: 1px solid #ecdcb8;
+  border-radius: 9px;
+  padding: 10px 13px;
+  line-height: 1.45;
+}
