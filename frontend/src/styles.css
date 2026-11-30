@@ -53,8 +53,10 @@ body {
   background: var(--bg);
   color: var(--ink-2);
   font-family: var(--font);
-  font-size: 15px;
+  font-size: 15.5px;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
 }
 h1,
@@ -62,11 +64,22 @@ h2,
 h3,
 h4 {
   color: var(--ink);
+  line-height: 1.2;
+  margin: 0;
+}
+h1,
+h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-optical-sizing: auto;
+  font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.15;
-  margin: 0;
+}
+h3,
+h4 {
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: -0.005em;
 }
 a {
   color: inherit;
@@ -215,7 +228,7 @@ label.field {
 }
 .card-title h2,
 .card-title h3 {
-  font-size: 16px;
+  font-size: 16.5px;
 }
 .card-title .ico {
   display: inline-grid;
@@ -2243,4 +2256,29 @@ label.field {
   color: var(--ink-2);
   line-height: 1.5;
   margin-bottom: 14px;
+}
+
+.sec-head h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: 19px;
+}
+.item-top h4 {
+  font-size: 16.5px;
+  letter-spacing: -0.005em;
+}
+.order-head h3,
+.modal h3 {
+  font-size: 17px;
+}
+.table th {
+  font-weight: 700;
+}
+.muted,
+.faint {
+  font-weight: 500;
+}
+.stat .label {
+  font-weight: 700;
 }
