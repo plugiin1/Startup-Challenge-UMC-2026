@@ -9,6 +9,8 @@
 [![Aplicação](https://img.shields.io/badge/aplicação-casagohan.vercel.app-6e1a15?style=for-the-badge)](https://casagohan.vercel.app)
 [![API](https://img.shields.io/badge/API-documentação-c2601f?style=for-the-badge)](https://restaurante-api-v557.onrender.com/docs)
 
+[![CI](https://github.com/plugiin1/Startup-Challenge-UMC-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/plugiin1/Startup-Challenge-UMC-2026/actions/workflows/ci.yml)
+
 ![Python](https://img.shields.io/badge/Python-3.12-15705a?style=flat-square)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.118-15705a?style=flat-square)
 ![React](https://img.shields.io/badge/React-18-1f5d7a?style=flat-square)
@@ -142,6 +144,18 @@ npm run dev
 ```
 
 Aplicação em `http://localhost:5173`.
+
+### Testes
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+A suíte cobre as regras que não podem quebrar: estoque que não fica negativo, baixa ao ativar o prato do buffet, prato que não volta ao estoque, item fixo do cardápio, cobrança por peso, desconto de servidor público e o cálculo do fechamento de caixa. Roda em SQLite na memória, sem tocar no banco de verdade.
+
+O mesmo comando roda no GitHub Actions a cada push na `main` e em cada pull request, junto com o build do frontend.
 
 ### Variáveis de ambiente
 
