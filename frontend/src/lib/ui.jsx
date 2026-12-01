@@ -74,6 +74,22 @@ export function Modal({ open, onClose, title, subtitle, children }) {
   )
 }
 
+export function Confirmar({ aberto, titulo, subtitulo, children, acao = 'Confirmar', ocupado, onConfirmar, onCancelar }) {
+  return (
+    <Modal open={aberto} onClose={() => !ocupado && onCancelar()} title={titulo} subtitle={subtitulo}>
+      <div className="stack">
+        {children}
+        <button className="btn btn-perigo btn-block btn-lg" onClick={onConfirmar} disabled={ocupado}>
+          {ocupado ? <Spinner /> : acao}
+        </button>
+        <button className="btn btn-block" onClick={onCancelar} disabled={ocupado}>
+          Cancelar
+        </button>
+      </div>
+    </Modal>
+  )
+}
+
 export const fadeUp = {
   initial: { opacity: 0, y: 8 },
   animate: { opacity: 1, y: 0 },

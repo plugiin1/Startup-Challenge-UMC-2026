@@ -76,7 +76,7 @@ A aplicação inteira vestiu a cara da casa: o vermelho da fachada, o creme do s
 - Cada pessoa troca a própria senha em **Meu perfil**, e o gerente troca a de qualquer um em **Usuários**.
 - No plano gratuito do Render, o serviço hiberna depois de 15 minutos parado e o primeiro acesso demora de 30 a 60 segundos. Vale abrir o sistema alguns minutos antes de o restaurante abrir.
 
-O passo a passo completo de instalação e publicação está no [README](README.md), e o tratamento de dados pessoais em [PRIVACIDADE.md](PRIVACIDADE.md).
+O passo a passo completo de instalação e publicação está no [README](https://github.com/plugiin1/Startup-Challenge-UMC-2026/blob/main/docs/README.md), e o tratamento de dados pessoais em [PRIVACIDADE.md](https://github.com/plugiin1/Startup-Challenge-UMC-2026/blob/main/docs/PRIVACIDADE.md).
 
 ---
 

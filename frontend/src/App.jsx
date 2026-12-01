@@ -21,11 +21,11 @@ const MENU = [
   { path: '/cardapio', nome: 'Cardápio', perfis: ['GERENTE'] },
   { path: '/caixa', nome: 'Caixa', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/estoque', nome: 'Estoque', perfis: ['GERENTE', 'CAIXA'] },
+  { path: '/perfil', nome: 'Meu perfil', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/relatorios', nome: 'Dashboard', perfis: ['GERENTE', 'CAIXA'] },
   { path: '/usuarios', nome: 'Usuários', perfis: ['GERENTE'] },
   { path: '/privacidade', nome: 'Dados', perfis: ['GERENTE'] },
   { path: '/registros', nome: 'Logs', perfis: ['GERENTE'] },
-  { path: '/perfil', nome: 'Meu perfil', perfis: ['GERENTE', 'CAIXA'] },
 ]
 
 const PERFIL_COR = {
@@ -48,7 +48,7 @@ function TopNav() {
   return (
     <header className="topnav">
       <div className="topnav-inner">
-        <NavLink to="/relatorios" className="nav-logo" title="Ir para o Dashboard">
+        <NavLink to="/comandas" className="nav-logo" title="Ir para as Comandas">
           <Logo size={34} />
         </NavLink>
 

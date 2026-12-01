@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, Plus, Pencil, Power, Search, Trash2, UtensilsCrossed } from 'lucide-react'
 import { api } from '../services/api'
-import { brl, EsqueletoGrade, Modal, Spinner } from '../lib/ui'
+import { brl, Confirmar, EsqueletoGrade, Modal, Spinner } from '../lib/ui'
 
 const NOVO = { nome: '', preco: '', tipo: 'UNIDADE', categoria_id: '', ativo: true, baixa_ao_ativar: false, buffetItens: [] }
 
@@ -37,6 +37,7 @@ export default function Cardapio() {
 
   const [confirmando, setConfirmando] = useState(null)
   const [aplicando, setAplicando] = useState(false)
+  const [excluindo, setExcluindo] = useState(null)
 
   const carregar = async () => {
     try {
@@ -239,14 +240,15 @@ export default function Cardapio() {
     }
   }
 
-  const excluir = async (p) => {
-    if (!window.confirm(`Excluir "${p.nome}" do cardápio? Essa ação não pode ser desfeita.`)) return
+  const excluir = async () => {
     setErro('')
     try {
-      await api.removerProduto(p.id)
+      await api.removerProduto(excluindo.id)
+      setExcluindo(null)
       await carregar()
     } catch (e) {
       setErro(e.message)
+      setExcluindo(null)
     }
   }
 
@@ -323,7 +325,7 @@ export default function Cardapio() {
                 <Power size={14} /> {p.ativo ? 'Tirar do cardápio' : 'Ativar'}
               </button>
               <button className="btn btn-sm btn-ghost" onClick={() => abrirEdicao(p)}><Pencil size={14} /> Editar</button>
-              <button className="btn btn-sm btn-ghost danger" title="Excluir" onClick={() => excluir(p)}><Trash2 size={14} /></button>
+              <button className="btn btn-sm btn-ghost danger" title="Excluir" onClick={() => setExcluindo(p)}><Trash2 size={14} /></button>
             </>
           )}
         </div>
@@ -392,6 +394,20 @@ export default function Cardapio() {
           <p className="muted" style={{ textAlign: 'center', padding: 20 }}>Nada encontrado com esse filtro.</p>
         </section>
       )}
+
+      <Confirmar
+        aberto={!!excluindo}
+        titulo="Excluir do cardápio"
+        subtitulo={excluindo?.nome}
+        acao="Excluir produto"
+        onConfirmar={excluir}
+        onCancelar={() => setExcluindo(null)}
+      >
+        <p style={{ fontSize: 14 }}>
+          O item sai do cardápio de vez e não dá para voltar atrás. Se ele já tiver vendas
+          registradas, o sistema recusa e sugere desativar.
+        </p>
+      </Confirmar>
 
       <Modal
         open={!!confirmando}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Boxes, AlertTriangle, PackagePlus, Plus, Pencil, Trash2 } from 'lucide-react'
 import { api } from '../services/api'
-import { Esqueleto, fadeUp, Modal, Spinner } from '../lib/ui'
+import { Confirmar, Esqueleto, fadeUp, Modal, Spinner } from '../lib/ui'
 
 const NOVO = { nome: '', unidade: 'kg', qtd_atual: '', qtd_minima: '', ingrediente: true }
 
@@ -17,6 +17,7 @@ export default function Estoque() {
   const [form, setForm] = useState(NOVO)
   const [salvando, setSalvando] = useState(false)
   const [carregando, setCarregando] = useState(true)
+  const [excluindo, setExcluindo] = useState(null)
 
   const carregar = async () => {
     try {
@@ -60,14 +61,15 @@ export default function Estoque() {
     }
   }
 
-  const excluir = async (i) => {
-    if (!window.confirm(`Tirar "${i.nome}" do estoque de vez? O histórico de movimentos dele também sai.`)) return
+  const excluir = async () => {
     setErro('')
     try {
-      await api.removerInsumo(i.id)
+      await api.removerInsumo(excluindo.id)
+      setExcluindo(null)
       await carregar()
     } catch (err) {
       setErro(err.message)
+      setExcluindo(null)
     }
   }
 
@@ -215,7 +217,7 @@ export default function Estoque() {
                     <td className="num">
                       <div className="row" style={{ justifyContent: 'flex-end', gap: 6 }}>
                         <button className="btn btn-sm btn-ghost" onClick={() => abrirEdicao(i)}><Pencil size={14} /> Editar</button>
-                        <button className="btn btn-sm btn-ghost danger" title="Excluir insumo" onClick={() => excluir(i)}><Trash2 size={14} /></button>
+                        <button className="btn btn-sm btn-ghost danger" title="Excluir insumo" onClick={() => setExcluindo(i)}><Trash2 size={14} /></button>
                       </div>
                     </td>
                   </tr>
@@ -229,6 +231,20 @@ export default function Estoque() {
           )}
         </motion.section>
       </div>
+
+      <Confirmar
+        aberto={!!excluindo}
+        titulo="Tirar do estoque"
+        subtitulo={excluindo?.nome}
+        acao="Excluir insumo"
+        onConfirmar={excluir}
+        onCancelar={() => setExcluindo(null)}
+      >
+        <p style={{ fontSize: 14 }}>
+          O insumo some da lista junto com o histórico de movimentos dele, e sai das fichas
+          técnicas dos pratos que o usavam. Não dá para voltar atrás.
+        </p>
+      </Confirmar>
 
       <Modal
         open={!!editando}
